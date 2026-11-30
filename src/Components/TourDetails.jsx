@@ -19,123 +19,31 @@ import {
 // 1. DATA YA TOURS ZOTE
 // ==========================================
 const toursData = {
-  '1': {
-    id: '1',
-    title: 'Mnemba Island Dolphin & Snorkeling',
-    location: 'Mnemba Atoll, Zanzibar', rating: 5.0, reviews: 684,
-    price: 45, duration: '5 Hours', group: 'Private & Group', age: 'All Ages',
-    description: 'Swim with wild dolphins and explore vibrant coral reefs in the crystal-clear waters around Mnemba Atoll.',
-    features: ['Dolphin encounter', 'Snorkeling equipment', 'Fresh fruits & drinks', 'Boat transfers included'],
-    images: ['/Trip/mnemba.jpeg','/Trip/kizimkazi.webp','/Trip/paje.jpeg']
-  },
-  '2': {
-    id: '2',
-    title: 'Stone Town Historical Tour',
-    location: 'Stone Town, Zanzibar', rating: 4.9, reviews: 512,
-    price: 65, duration: '4 Hours', group: 'Private & Group', age: 'All Ages',
-    description: 'UNESCO World Heritage walking tour through historic Stone Town alleys, markets and landmarks.',
-    features: ['UNESCO World Heritage site', 'House of Wonders', 'Freddie Mercury birthplace', 'Darajani Market'],
-    images: ['/Trip/stonetown.jpeg','/Trip/forodhani.jpeg','/Trip/prisonIland.jpg']
-  },
-  '3': {
-    id: '3',
-    title: 'Safari Blue Adventure',
-    location: 'Menai Bay, Zanzibar', rating: 4.9, reviews: 723,
-    price: 85, duration: '8 Hours', group: 'Private & Group', age: 'All Ages',
-    description: 'Full-day ocean adventure with snorkeling, dolphins, seafood BBQ, and dhow sailing in Menai Bay.',
-    features: ['Dolphin watching', 'Snorkeling at coral reefs', 'Seafood BBQ on sandbank', 'Dhow sailing'],
-    images: ['/Trip/safari blue.jpeg','/Trip/mnemba.jpeg','/Trip/paje.jpeg']
-  },
-  '4': {
-    id: '4',
-    title: 'Jozani Forest & Red Colobus',
-    location: 'Jozani Forest, Zanzibar', rating: 4.7, reviews: 345,
-    price: 65, duration: '4 Hours', group: 'Private & Group', age: 'All Ages',
-    description: 'Encounter rare Red Colobus monkeys and explore mystical mangrove boardwalks in Zanzibar’s only national park.',
-    features: ['Red Colobus monkeys', 'Mangrove boardwalk', 'Tropical forest walk', 'Bird watching'],
-    images: ['/Trip/jozani.webp','/Trip/kizimkazi.webp','/Trip/prisonIland.jpg']
-  },
-  '5': {
-    id: '5',
-    title: 'Sunset Dhow Cruise',
-    location: 'Nungwi & Kendwa, Zanzibar', rating: 4.9, reviews: 210,
-    price: 20, duration: '3 Hours', group: 'Private & Group', age: 'All Ages',
-    description: 'Sail on a traditional dhow at sunset with sparkling wine, snacks, and breathtaking ocean views.',
-    features: ['Traditional dhow sailing', 'Stunning sunset views', 'Sparkling wine', 'Light snacks'],
-    images: ['/Trip/kendwa.jpeg','/Trip/paje.jpeg','/Trip/safari blue.jpeg']
-  },
-  '6': {
-    id: '6',
-    title: 'Nungwi Beach & Kitesurfing',
-    location: 'Nungwi Beach, Zanzibar', rating: 4.8, reviews: 456,
-    price: 95, duration: '8 Hours', group: 'Private & Group', age: 'All Ages',
-    description: 'Enjoy Nungwi white sandy beaches and choose between an exciting kitesurfing lesson or a relaxing beach day.',
-    features: ['Kitesurfing lesson', 'Beach relaxation', 'Water sports', 'Professional instructor'],
-    images: ['/Trip/kendwa.jpeg','/Trip/paje.jpeg','/Trip/kizimkazi.webp']
-  },
-  '7': {
-    id: '7', title: 'Prison Island Tour', location: 'Prison Island, Zanzibar', rating: 4.7, reviews: 286,
-    price: 50, duration: '4 Hours', group: 'Private & Group', age: 'All Ages',
-    description: 'Visit historic Prison Island, meet giant 100-year-old tortoises, and snorkel in crystal-clear waters.',
-    features: ['Giant Aldabra tortoises', 'Historic prison ruins', 'Snorkeling', 'Boat ride'],
-    images: ['/Trip/prisonIland.jpg','/Trip/mnemba.jpeg','/Trip/stonetown.jpeg']
-  },
-  '8': {
-    id: '8', title: 'Spice Farm Tour & Swahili Cooking Class', location: 'Zanzibar Spice Farms', rating: 4.9, reviews: 241,
-    price: 55, duration: '6 Hours', group: 'Private & Group', age: 'All Ages',
-    description: 'Discover aromatic spice farms and learn to cook authentic Swahili dishes in a hands-on class.',
-    features: ['Spice farm walk', 'Taste fresh spices', 'Hands-on cooking class', 'Traditional Swahili lunch'],
-    images: ['/Trip/stonetown.jpeg','/Trip/forodhani.jpeg','/Trip/kizimkazi.webp']
-  },
-  '9': {
-    id: '9', title: 'The Rock Restaurant Experience', location: 'Michamvi, Zanzibar', rating: 4.8, reviews: 319,
-    price: 75, duration: '3 Hours', group: 'Private & Group', age: 'All Ages',
-    description: 'Dine at the iconic Rock Restaurant perched in the Indian Ocean with fresh seafood and stunning views.',
-    features: ['Iconic ocean restaurant', '3-course seafood meal', 'Stunning ocean views', 'Round-trip transfers'],
-    images: ['/Trip/paje.jpeg','/Trip/kendwa.jpeg','/Trip/forodhani.jpeg']
-  },
-  '10': {
-    id: '10', title: 'Nakupenda Sandbank Paradise', location: 'Nakupenda, Zanzibar', rating: 4.8, reviews: 294,
-    price: 85, duration: '5 Hours', group: 'Private & Group', age: 'All Ages',
-    description: 'Relax on the stunning Nakupenda Sandbank with white sand, turquoise waters, and fresh seafood BBQ.',
-    features: ['Pristine sandbank', 'Seafood BBQ lunch', 'Swimming in crystal waters', 'Sunbathing'],
-    images: ['/Trip/paje.jpeg','/Trip/mnemba.jpeg','/Trip/safari blue.jpeg']
-  },
-  '11': {
-    id: '11', title: 'Starfish Watching Adventure', location: 'Zanzibar Sandbank', rating: 4.7, reviews: 176,
-    price: 30, duration: '3 Hours', group: 'Private & Group', age: 'All Ages',
-    description: 'Discover beautiful starfish in shallow crystal waters at a secluded sandbank—perfect for families.',
-    features: ['Starfish viewing', 'Shallow water walking', 'Marine conservation talk', 'Swimming'],
-    images: ['/Trip/kizimkazi.webp','/Trip/paje.jpeg','/Trip/mnemba.jpeg']
-  },
-  '12': {
-    id: '12', title: 'Salaam Cave Swimming Adventure', location: 'Zanzibar', rating: 4.6, reviews: 112,
-    price: 65, duration: '3 Hours', group: 'Private & Group', age: 'All Ages',
-    description: 'Swim in a hidden natural freshwater cave surrounded by tropical vegetation—a peaceful paradise.',
-    features: ['Natural freshwater cave', 'Mineral water swimming', 'Cave exploration', 'Tropical surroundings'],
-    images: ['/Trip/jozani.webp','/Trip/kizimkazi.webp','/Trip/paje.jpeg']
-  },
-  '13': {
-    id: '13', title: 'Kuza Cave Cultural Experience', location: 'Jambiani, Zanzibar', rating: 4.7, reviews: 148,
-    price: 65, duration: '3 Hours', group: 'Private & Group', age: 'All Ages',
-    description: 'Explore a sacred cave with natural swimming pool, traditional drumming, and rich cultural history.',
-    features: ['Sacred cave exploration', 'Natural swimming pool', 'Live drumming performance', 'Traditional healing stories'],
-    images: ['/Trip/kizimkazi.webp','/Trip/stonetown.jpeg','/Trip/jozani.webp']
-  },
-  '14': {
-    id: '14', title: 'Traditional Local Fishing Experience', location: 'Zanzibar Fishing Village', rating: 4.6, reviews: 87,
-    price: 170, duration: '5 Hours', group: 'Private & Group', age: 'All Ages',
-    description: 'Fish like a local using traditional techniques, visit fishing villages, and cook your catch for lunch.',
-    features: ['Traditional fishing methods', 'Local fishing village visit', 'Cook your catch', 'Cultural immersion'],
-    images: ['/Trip/forodhani.jpeg','/Trip/kendwa.jpeg','/Trip/safari blue.jpeg']
-  },
-  '15': {
-    id: '15', title: 'Deep Sea Game Fishing - Half Day', location: 'Indian Ocean, Zanzibar', rating: 4.8, reviews: 96,
-    price: 550, duration: '6 Hours', group: 'Private & Group', age: 'All Ages',
-    description: 'World-class deep sea fishing for marlin, sailfish, tuna, and more with professional crew and equipment.',
-    features: ['Deep sea fishing', 'Professional equipment', 'Target marlin & sailfish', 'Experienced crew'],
-    images: ['/Trip/kendwa.jpeg','/Trip/mnemba.jpeg','/Trip/safari blue.jpeg']
-  }
+  '1': { id:'1', title:'Dolphins Tour', location:'Zanzibar', price:50, priceUnit:'person', duration:'', group:'Private', age:'Minimum 2 people', description:'Official dolphin tour package. Final itinerary and inclusions are awaiting owner confirmation.', features:['Private tour','Minimum 2 people'], images:['/SingleTour/dolphin2.jpeg','/SingleTour/dolphin3.jpeg'] },
+  '2': { id:'2', title:'Snorkeling Mnemba Island', location:'Mnemba Island, Zanzibar', price:75, priceUnit:'person', duration:'', group:'Private', age:'Minimum 2 people', description:'Snorkeling experience at Mnemba Island. Final itinerary and inclusions are awaiting owner confirmation.', features:['Private tour','Minimum 2 people'], images:['/SingleTour/mnnemba2.jpg','/SingleTour/mnemba3.jpg'] },
+  '3': { id:'3', title:'Snorkeling Tumbatu Island', location:'Tumbatu Island, Zanzibar', price:50, priceUnit:'person', duration:'', group:'Private', age:'Minimum 2 people', description:'Official Tumbatu Island snorkeling package. Final details are awaiting owner confirmation.', features:['Private tour','Minimum 2 people'], images:['/SingleTour/tumbatu-snorkeling2.jpeg','/SingleTour/tumbatu-snorkeling3.jpeg'] },
+  '4': { id:'4', title:'Sunset Cruise', location:'Zanzibar', price:25, priceUnit:'person', duration:'', group:'Sharing', age:'All Ages', description:'Official sharing sunset cruise. Final itinerary and inclusions are awaiting owner confirmation.', features:['Sharing tour'], images:['/SingleTour/sunset-cruise2.jpeg','/SingleTour/sunset-cruise3.jpeg'] },
+  '5': { id:'5', title:'Deep Sea Fishing', location:'Indian Ocean, Zanzibar', price:250, priceUnit:'boat', duration:'', group:'Private boat', age:'Maximum 3 people', description:'Official deep sea fishing package by boat. Maximum 3 people.', features:['Per boat','$250 per boat','Maximum 3 people'], images:['/SingleTour/deep-sea-fishing2.jpeg','/SingleTour/deep-sea-fishing3.jpeg'] },
+  '6': { id:'6', title:'Local Fishing', location:'Zanzibar', price:150, priceUnit:'boat', duration:'', group:'Private boat', age:'Maximum 4 people', description:'Official local fishing experience by boat. Maximum 4 people.', features:['Per boat','$150 per boat','Maximum 4 people'], images:['/SingleTour/local-fishing2.jpeg','/SingleTour/local-fishing3.jpeg'] },
+  '7': { id:'7', title:'Jet Ski', location:'Zanzibar', price:40, priceUnit:'jet ski', duration:'15 Minutes', group:'Private', age:'All Ages', description:'Official Jet Ski experience for 15 minutes.', features:['15-minute ride','Per jet ski'], images:['/SingleTour/jet-ski2.jpg','/SingleTour/jet-ski3.jpeg'] },
+  '8': { id:'8', title:'Glass Kayak', location:'Zanzibar', price:70, priceUnit:'package', duration:'', group:'Private', age:'All Ages', description:'Official Glass Kayak experience. Final duration and inclusions are awaiting owner confirmation.', features:['Glass kayak','Final details awaiting confirmation'], images:['/SingleTour/glass-kayak2.jpeg','/SingleTour/glass-kayak3.avif'] },
+  '9': { id:'9', title:'Safari Blue', location:'Menai Bay, Zanzibar', price:70, priceUnit:'person', duration:'', group:'Sharing', age:'All Ages', description:'Official sharing Safari Blue ocean adventure. Final itinerary is awaiting owner confirmation.', features:['Sharing tour','Ocean experience'], images:['/SingleTour/safari-blue2.avif','/SingleTour/safari-blue3.avif'] },
+  '10': { id:'10', title:'Sea Turtles Aquarium', location:'Zanzibar', price:30, priceUnit:'person', duration:'', group:'Private', age:'Minimum 2 people', description:'Official Sea Turtles Aquarium visit.', features:['Minimum 2 people'], images:['/SingleTour/sea-turtles-aquarium2.jpeg','/SingleTour/sea-turtles-aquarium3.jpeg'] },
+  '11': { id:'11', title:'Cuza Cave', location:'Zanzibar', price:75, priceUnit:'package', duration:'', group:'Private', age:'Minimum 2 people', description:'Official private Cuza Cave experience.', features:['Private tour','Minimum 2 people'], images:['/SingleTour/cuza-cave2.jpeg','/SingleTour/cuza-cave3.jpeg'] },
+  '12': { id:'12', title:'Maalum Cave', location:'Zanzibar', price:80, priceUnit:'package', duration:'', group:'Private', age:'Minimum 2 people', description:'Official Maalum Cave visit.', features:['Minimum 2 people'], images:['/SingleTour/maalum-cave2.jpg','/SingleTour/maalum-cave3.jpeg'] },
+  '13': { id:'13', title:'Salam Cave', location:'Zanzibar', price:75, priceUnit:'person', duration:'', group:'Private', age:'Minimum 2 people', description:'Official private Salam Cave swimming experience.', features:['Private tour','Minimum 2 people'], images:['/SingleTour/salamcave2.jpeg','/SingleTour/salamcave3.webp'] },
+  '14': { id:'14', title:'Blue Lagoon', location:'Zanzibar', price:60, priceUnit:'package', duration:'', group:'Private', age:'Minimum 2 people', description:'Official private Blue Lagoon experience.', features:['Private tour','Minimum 2 people'], images:['/SingleTour/blue-lagoon2.jpeg','/SingleTour/blue-lagoon3.webp'] },
+  '15': { id:'15', title:'Fukuchani Cave', location:'Zanzibar', price:45, priceUnit:'package', duration:'', group:'Private', age:'Minimum 2 people', description:'Official private Fukuchani Cave experience.', features:['Private tour','Minimum 2 people'], images:['/SingleTour/fukuchani-cave.2.jpg','/SingleTour/fukuchani-cave.3.jpeg'] },
+  '16': { id:'16', title:'The Rock Restaurant', location:'Michamvi, Zanzibar', price:60, priceUnit:'person', duration:'', group:'Private', age:'Minimum 2 people', description:'Dining experience at the iconic Rock Restaurant. Minimum 2 people.', features:['Private tour','Minimum 2 people','Official $60 per person price'], images:['/SingleTour/the-rock-restaurant2.jpeg','/SingleTour/the-rock-restaurant3.jpeg'] },
+  '17': { id:'17', title:'Kae Funk', location:'Zanzibar', price:60, priceUnit:'package', duration:'', group:'Private', age:'All Ages', description:'Official private Kae Funk experience. Final details are awaiting owner confirmation.', features:['Private tour','Awaiting final details'], images:['/SingleTour/kae-funk.2.jpeg','/SingleTour/kae-funk.3.jpeg'] },
+  '18': { id:'18', title:'Jozani Forest', location:'Jozani Forest, Zanzibar', price:80, priceUnit:'package', duration:'', group:'Private', age:'Minimum 2 people', description:'Explore Jozani Forest and the Red Colobus monkey habitat. Minimum 2 people.', features:['Forest experience','Minimum 2 people'], images:['/SingleTour/jozani2.jpeg','/SingleTour/jozani3.jpeg'] },
+  '19': { id:'19', title:'Prison Island', location:'Prison Island, Zanzibar', price:90, priceUnit:'package', duration:'', group:'Private / Group', age:'All Ages', description:'Official Prison Island tour to visit the historic island and giant Aldabra tortoises.', features:['Historic island','Giant tortoises'], images:['/SingleTour/prison2.jpeg','/SingleTour/prison3.jpeg'] },
+  '20': { id:'20', title:'Stone Town', location:'Stone Town, Zanzibar', price:60, priceUnit:'package', duration:'', group:'Private / Group', age:'All Ages', description:'UNESCO World Heritage walking experience through historic Stone Town alleys, markets and landmarks.', features:['UNESCO heritage','Stone Town walking tour'], images:['/SingleTour/town2.jpg','/SingleTour/town3.jpeg'] },
+  '21': { id:'21', title:'Nakupenda Sandbank', location:'Nakupenda, Zanzibar', price:90, priceUnit:'package', duration:'', group:'Private', age:'Minimum 2 people', description:'Official Nakupenda Sandbank experience.', features:['Sandbank','Minimum 2 people'], images:['/SingleTour/nakupenda2.jpeg','/SingleTour/nakupenda3.jpeg'] },
+  '22': { id:'22', title:'Quad Biking', location:'Zanzibar', price:120, priceUnit:'quad', duration:'', group:'Private', age:'All Ages', description:'Official Quad Biking experience. Final itinerary is awaiting owner confirmation.', features:['Per quad','Awaiting final details'], images:['/SingleTour/quad-biking.2.jpeg','/SingleTour/quad-biking.3.jpeg'] },
+  '23': { id:'23', title:'Day Trips Safari', location:'Zanzibar / Tanzania', price:400, priceUnit:'person', duration:'', group:'Private', age:'All Ages', description:'Official day safari package. Final park, itinerary and inclusions are awaiting owner confirmation.', features:['Per person','Awaiting final details'], images:['/SingleTour/day-trips-safari.2.jpeg','/SingleTour/day-trips-safari3.jpeg'] },
+  '24': { id:'24', title:'Airport/Ferry to Hotel Transfer', location:'Zanzibar', price:50, priceUnit:'transfer', duration:'', group:'Private', age:'All Ages', description:'Official transfer service from Zanzibar Airport or ferry terminal to your hotel.', features:['Airport / ferry pickup','Hotel transfer'], images:['/SingleTour/airport-transfer2.avif','/SingleTour/airport-transfer.3.jpeg'] },
+  '25': { id:'25', title:'Spice Farm Tour & Swahili Cooking Class', location:'Zanzibar Spice Farms', price:55, priceUnit:'person', duration:'', group:'Existing listing', age:'Awaiting confirmation', description:'Existing tour retained separately for owner confirmation. It is not included in the newly confirmed official tour list.', features:['Not in official list','Awaiting owner confirmation'], images:['/SingleTour/spice 2.jpeg','/SingleTour/spice2.jpeg'] }
 };
 
 // ==========================================
@@ -324,7 +232,7 @@ const TourDetails = () => {
                 
                 <div className="flex flex-wrap items-center gap-4 text-sm text-gray-600 mb-4">
                   <span className="flex items-center gap-1"><MapPin size={16} className="text-[#087443]" /> {tour.location}</span>
-                  <span className="flex items-center gap-1"><Star size={16} className="text-[#F5B91B]" fill="currentColor" /> {tour.rating} ({tour.reviews} reviews)</span>
+                  <span className="flex items-center gap-1 text-[#087443] font-semibold">Official service</span>
                 </div>
 
                 <p className="text-gray-600 leading-relaxed mb-6 text-sm md:text-base">
@@ -341,7 +249,7 @@ const TourDetails = () => {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-4 text-sm font-semibold text-gray-700 bg-gray-50 p-3 rounded-xl border border-gray-100">
-                  <span className="flex items-center gap-1.5"><Clock size={16} className="text-[#087443]" /> {tour.duration}</span>
+                  {tour.duration && <span className="flex items-center gap-1.5"><Clock size={16} className="text-[#087443]" /> {tour.duration}</span>}
                   <span className="flex items-center gap-1.5"><Users size={16} className="text-[#087443]" /> {tour.group}</span>
                   <span className="flex items-center gap-1.5"><Heart size={16} className="text-[#087443]" /> {tour.age}</span>
                 </div>
@@ -360,11 +268,12 @@ const TourDetails = () => {
               {/* Muda na Bei */}
               <div className="flex items-center justify-between mb-5">
                 <div className="flex items-center gap-1.5 text-sm font-semibold text-gray-700">
-                  <Clock size={16} className="text-[#087443]" /> {tour.duration}
+                  {tour.duration && <><Clock size={16} className="text-[#087443]" /> {tour.duration}</>}
+                  {!tour.duration && <span className="text-xs text-gray-500">Duration to be confirmed</span>}
                 </div>
                 <div className="text-right">
                   <span className="text-3xl font-bold text-[#087443]">${tour.price}.00</span>
-                  <span className="text-xs text-gray-500 font-medium"> / person</span>
+                  <span className="text-xs text-gray-500 font-medium"> / {tour.priceUnit}</span>
                 </div>
               </div>
 
@@ -520,10 +429,10 @@ const TourDetails = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
-            { id: '6', title: 'Nungwi Beach & Kitesurfing', desc: 'Beach day & water sports', img: '/Trip/kendwa.jpeg' },
-            { id: '2', title: 'Stone Town Cultural Tour', desc: 'Explore rich history', img: '/Trip/stonetown.jpeg' },
-            { id: '4', title: 'Jozani Forest Adventure', desc: 'Experience wildlife', img: '/Trip/jozani.webp' },
-            { id: '3', title: 'Safari Blue Adventure', desc: 'Discover ocean beauty', img: '/Trip/safari blue.jpeg' },
+            { id: '2', title: 'Snorkeling Mnemba Island', desc: 'Crystal-clear waters, coral reefs & tropical fish', img: '/SingleTour/mnemba1.jpeg' },
+            { id: '9', title: 'Safari Blue', desc: 'Dhow sailing, snorkeling & island relaxation', img: '/SingleTour/safari-blue1.jpg' },
+            { id: '18', title: 'Jozani Forest', desc: 'Meet red colobus monkeys in lush Zanzibar forest', img: '/SingleTour/jozani1.jpeg' },
+            { id: '20', title: 'Stone Town', desc: 'Discover Zanzibar’s history, culture & heritage', img: '/SingleTour/town1.jpeg' },
           ].map((item, idx) => (
             <Link 
               to={`/tour/${item.id}`} 

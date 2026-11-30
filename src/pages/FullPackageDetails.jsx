@@ -16,140 +16,24 @@ import {
 // 1. DATA YA FULL-DAY TRIPS ZOTE
 // ==========================================
 const allTripsData = {
-  'mnemba-stone-town-forodhani': {
-    id: 'mnemba-stone-town-forodhani',
-    title: 'Mnemba, Stone Town & Forodhani Trip',
-    duration: 'Full Day',
-    price: 70,
-    groupType: 'Private / Group',
-    bestSeason: 'Jun - Oct',
-    startingLocation: 'Nungwi Beach',
-    description: 'Experience an unforgettable snorkeling adventure at Mnemba Island, one of Zanzibar\'s most beautiful marine reserves. Swim with colorful fish, explore coral reefs and relax on pristine beaches.',
-    heroImages: ['/Trip/mnemba.jpeg','/Trip/stonetown.jpeg','/Trip/forodhani.jpeg'],
-    destinations: [
-      {
-        id: 1,
-        name: 'Snorkeling & Coral Reefs',
-        location: 'Mnemba Atoll',
-        description: 'Explore vibrant coral reefs with tropical fish in the crystal-clear waters of Mnemba Atoll.',
-        highlights: ['Colorful fish', 'Coral gardens', 'Crystal clear water'],
-        image: '/Trip/mnemba.jpeg',
-        timeSpent: '2 Hours'
-      },
-      {
-        id: 2,
-        name: 'Mnemba Island',
-        location: 'Mnemba Island',
-        description: 'Relax on a stunning white sand beach and enjoy the peaceful island atmosphere.',
-        highlights: ['White sand beach', 'Relaxation', 'Sunbathing'],
-        image: '/Trip/mnemba.jpeg',
-        timeSpent: '1.5 Hours'
-      },
-      {
-        id: 3,
-        name: 'Stone Town Heritage',
-        location: 'Stone Town',
-        description: 'Discover the rich history and culture of Zanzibar\'s UNESCO World Heritage Site.',
-        highlights: ['Old Fort', 'House of Wonders', 'Local markets'],
-        image: '/Trip/stonetown.jpeg',
-        timeSpent: '2 Hours'
-      },
-      {
-        id: 4,
-        name: 'Forodhani Gardens',
-        location: 'Forodhani, Stone Town',
-        description: 'End your day at the famous waterfront food market with stunning sunset views.',
-        highlights: ['Street food', 'Sunset views', 'Local atmosphere'],
-        image: '/Trip/forodhani.jpeg',
-        timeSpent: '1.5 Hours'
-      }
-    ],
-    itinerary: [
-      { time: '08:00 AM', title: 'Hotel Pickup', desc: 'Pick up from your hotel and transfer to Mnemba Island.', icon: <Ship size={18} /> },
-      { time: '09:00 AM', title: 'Snorkeling & Exploring', desc: 'Snorkeling and exploring the coral reefs.', icon: <Waves size={18} /> },
-      { time: '12:00 PM', title: 'Lunch', desc: 'Delicious seafood lunch on the beach.', icon: <Utensils size={18} /> },
-      { time: '01:30 PM', title: 'Relaxation', desc: 'Relax on the sand and enjoy the ocean.', icon: <Sun size={18} /> },
-      { time: '03:30 PM', title: 'Return', desc: 'Return journey to your hotel.', icon: <Ship size={18} /> }
-    ],
-    included: ['Boat trip to Mnemba Island', 'Snorkeling equipment', 'Seafood lunch', 'Professional guide', 'Hotel pickup & drop-off'],
-    notIncluded: ['Personal expenses', 'Tips and gratuities', 'Travel insurance', 'Alcoholic drinks'],
-    gallery: ['/Trip/mnemba.jpeg','/Trip/stonetown.jpeg','/Trip/forodhani.jpeg','/Trip/kizimkazi.webp','/Trip/paje.jpeg','/Trip/prisonIland.jpg']
-  },
-  'safari-blue': {
-    id: 'safari-blue',
-    title: 'Safari Blue Adventure',
-    duration: 'Full Day',
-    price: 65,
-    groupType: 'Group Tour',
-    bestSeason: 'All Year',
-    startingLocation: 'Fumba Village',
-    description: 'Sail, snorkel and relax on a stunning sandbank. A full-day ocean adventure on a traditional dhow.',
-    heroImages: ['/Trip/safari blue.jpeg','/Trip/mnemba.jpeg','/Trip/paje.jpeg'],
-    destinations: [
-      {
-        id: 1,
-        name: 'Dhow Sailing',
-        location: 'Menai Bay',
-        description: 'Sail on a traditional wooden dhow through the beautiful Menai Bay.',
-        highlights: ['Traditional dhow', 'Scenic views', 'Ocean breeze'],
-        image: '/Trip/safari blue.jpeg',
-        timeSpent: '1 Hour'
-      },
-      {
-        id: 2,
-        name: 'Snorkeling',
-        location: 'Menai Bay',
-        description: 'Discover vibrant coral reefs and tropical fish in the clear waters.',
-        highlights: ['Coral reefs', 'Tropical fish', 'Clear water'],
-        image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=1000&auto=format&fit=crop',
-        timeSpent: '1.5 Hours'
-      },
-      {
-        id: 3,
-        name: 'Sandbank Relaxation',
-        location: 'Kwale Island',
-        description: 'Relax on a pristine white sandbank and enjoy a seafood BBQ.',
-        highlights: ['White sand', 'Seafood BBQ', 'Swimming'],
-        image: '/Trip/paje.jpeg',
-        timeSpent: '2 Hours'
-      }
-    ],
-    itinerary: [
-      { time: '08:30 AM', title: 'Pickup', desc: 'Pick up from your hotel and transfer to Fumba.', icon: <Ship size={18} /> },
-      { time: '09:30 AM', title: 'Set Sail', desc: 'Board the dhow and start sailing.', icon: <Ship size={18} /> },
-      { time: '11:00 AM', title: 'Snorkeling', desc: 'Snorkeling at the coral reefs.', icon: <Waves size={18} /> },
-      { time: '01:00 PM', title: 'Seafood BBQ', desc: 'Enjoy a delicious seafood lunch on the sandbank.', icon: <Utensils size={18} /> },
-      { time: '03:00 PM', title: 'Return', desc: 'Sail back and return to your hotel.', icon: <Ship size={18} /> }
-    ],
-    included: ['Dhow cruise', 'Snorkeling gear', 'Seafood BBQ lunch', 'Drinks', 'Hotel pickup & drop-off'],
-    notIncluded: ['Personal expenses', 'Tips', 'Travel insurance'],
-    gallery: ['/Trip/safari blue.jpeg','/Trip/mnemba.jpeg','/Trip/paje.jpeg','/Trip/kendwa.jpeg','/Trip/forodhani.jpeg']
-  },
-  'stone-town-heritage': {
-    id: 'stone-town-heritage',
-    title: 'Stone Town Heritage Tour',
-    duration: 'Full Day', price: 35, groupType: 'Private / Group',
-    bestSeason: 'All Year', startingLocation: 'Stone Town',
-    description: 'Explore Zanzibar rich history, architecture and culture through the UNESCO World Heritage streets of Stone Town.',
-    heroImages: [
-      'https://images.unsplash.com/photo-1582558881720-435b3f8b16a5?q=80&w=2000&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1590077428535-a84d2a5c1b3c?q=80&w=2000&auto=format&fit=crop'
-    ],
-    destinations: [
-      { id: 1, name: 'Old Fort', location: 'Stone Town', description: 'Visit Zanzibar oldest building and learn its history.', highlights: ['Historic landmark', 'Architecture', 'City views'], image: '/Trip/stonetown.jpeg', timeSpent: '1 Hour' },
-      { id: 2, name: 'Forodhani Gardens', location: 'Stone Town Waterfront', description: 'Experience local food, culture and sunset views.', highlights: ['Local market', 'Sunset', 'Street food'], image: '/Trip/forodhani.jpeg', timeSpent: '1 Hour' }
-    ],
-    itinerary: [
-      { time: '09:00 AM', title: 'Stone Town Pickup', desc: 'Meet your guide in Stone Town.', icon: <Landmark size={18} /> },
-      { time: '10:00 AM', title: 'Walking Heritage Tour', desc: 'Explore historic streets and landmarks.', icon: <Camera size={18} /> },
-      { time: '12:30 PM', title: 'Local Lunch', desc: 'Enjoy Zanzibar cuisine.', icon: <Utensils size={18} /> },
-      { time: '03:00 PM', title: 'Market Visit', desc: 'Visit Darajani and local markets.', icon: <Store size={18} /> },
-      { time: '05:30 PM', title: 'Sunset at Forodhani', desc: 'End the day at the waterfront.', icon: <Sun size={18} /> }
-    ],
-    included: ['Professional guide', 'Walking tour', 'Hotel pickup', 'Entrance assistance'],
-    notIncluded: ['Personal expenses', 'Food and drinks', 'Tips'],
-    gallery: ['/Trip/stonetown.jpeg','/Trip/forodhani.jpeg','/Trip/prisonIland.jpg','/Trip/kizimkazi.webp']
-  },
+  'dolphins-snorkeling-starfish': { id:'dolphins-snorkeling-starfish', title:'Dolphins Tour + Snorkeling + Starfish Watching', duration:'', price:45, groupType:'Sharing', startingLocation:'Zanzibar Ocean', description:'A sharing full-day ocean experience combining dolphins, snorkeling and starfish watching.', heroImage:'/SingleTour/dolphins-snorkeling-starfish.jpg', destinations:[{id:1,name:'Dolphins Tour',location:'Zanzibar Ocean',description:'Join the dolphin experience in Zanzibar waters.',highlights:['Dolphin experience','Ocean views'],image:'/SingleTour/dolphins1.jpeg'},{id:2,name:'Snorkeling',location:'Zanzibar Ocean',description:'Enjoy snorkeling at an appropriate local snorkeling area.',highlights:['Snorkeling','Marine scenery'],image:'/SingleTour/mnemba1.jpeg'},{id:3,name:'Starfish Watching',location:'Zanzibar Sandbank',description:'See starfish in shallow coastal waters.',highlights:['Starfish viewing','Shallow water'],image:'/SingleTour/kizimkazi1.jpeg'}], itinerary:[], included:[], notIncluded:[], gallery:['/SingleTour/dolphins2.jpeg','/SingleTour/dolphin3.jpeg','/SingleTour/mnnemba2.jpg','/SingleTour/mnemba3.jpg'] },
+  'stone-town-prison-nakupenda': { id:'stone-town-prison-nakupenda', title:'Stone Town + Prison Island + Nakupenda Sandbank', duration:'', price:85, privatePrice:120, groupType:'Sharing / Private • Minimum 2 people', startingLocation:'Zanzibar', description:'Discover Stone Town, Prison Island and Nakupenda Sandbank in one full-day combination.', heroImage:'/SingleTour/stone-town-prison-nakupenda.jpg', destinations:[{id:1,name:'Stone Town',location:'Stone Town',description:'Explore Zanzibar heritage, streets and historic architecture.',highlights:['Historic streets','Culture'],image:'/SingleTour/town1.jpeg'},{id:2,name:'Prison Island',location:'Prison Island',description:'Visit the island known for giant Aldabra tortoises and history.',highlights:['Historic island','Tortoises'],image:'/SingleTour/prison1.jpeg'},{id:3,name:'Nakupenda Sandbank',location:'Nakupenda',description:'Relax on a beautiful sandbank in clear Zanzibar waters.',highlights:['White sand','Ocean views'],image:'/SingleTour/nakupenda1.jpg'}], itinerary:[], included:[], notIncluded:[], gallery:['/SingleTour/town2.jpg','/SingleTour/town3.jpeg','/SingleTour/prison2.jpeg','/SingleTour/prison3.jpeg','/SingleTour/nakupenda2.jpeg','/SingleTour/nakupenda3.jpeg'] },
+  'jozani-stone-town-prison': { id:'jozani-stone-town-prison', title:'Jozani Forest + Stone Town + Prison Island', duration:'', price:145, groupType:'Private • Minimum 2 people', startingLocation:'Zanzibar', description:'A private full-day journey through Jozani Forest, Stone Town and Prison Island.', heroImage:'/SingleTour/jozani-stone-town-prison.jpg', destinations:[{id:1,name:'Jozani Forest',location:'Jozani',description:'Explore Zanzibar forest and its natural wildlife.',highlights:['Red colobus monkeys','Mangrove nature'],image:'/SingleTour/jozani1.jpeg'},{id:2,name:'Stone Town',location:'Stone Town',description:'Discover Zanzibar history and UNESCO heritage streets.',highlights:['Heritage','Architecture'],image:'/SingleTour/town1.jpeg'},{id:3,name:'Prison Island',location:'Prison Island',description:'Visit historic Prison Island and its giant tortoises.',highlights:['Tortoises','Historic island'],image:'/SingleTour/prison1.jpeg'}], itinerary:[], included:[], notIncluded:[], gallery:['/SingleTour/jozani2.jpeg','/SingleTour/jozani3.jpeg','/SingleTour/town2.jpg','/SingleTour/town3.jpeg','/SingleTour/prison2.jpeg','/SingleTour/prison3.jpeg'] },
+  'spice-jozani-salam-cave': { id:'spice-jozani-salam-cave', title:'Spice Farm + Jozani Forest + Salam Cave', duration:'', price:120, groupType:'Private • Minimum 2 people', startingLocation:'Zanzibar', description:'A private combination of Zanzibar spices, Jozani Forest and Salam Cave.', heroImage:'/SingleTour/spice-jozani-salam-cave.jpg', destinations:[{id:1,name:'Spice Farm',location:'Zanzibar Spice Farms',description:'Discover aromatic Zanzibar spices.',highlights:['Spices','Farm walk'],image:'/SingleTour/spice1.jpeg'},{id:2,name:'Jozani Forest',location:'Jozani',description:'Explore the forest and natural wildlife.',highlights:['Forest','Wildlife'],image:'/SingleTour/jozani1.jpeg'},{id:3,name:'Salam Cave',location:'Zanzibar',description:'Visit the natural cave swimming experience.',highlights:['Cave','Swimming'],image:'/SingleTour/salamcave1.jpeg'}], itinerary:[], included:[], notIncluded:[], gallery:['/SingleTour/spice 2.jpeg','/SingleTour/spice2.jpeg','/SingleTour/jozani2.jpeg','/SingleTour/jozani3.jpeg','/SingleTour/salamcave2.jpeg','/SingleTour/salamcave3.webp'] },
+  'stone-town-prison-spice': { id:'stone-town-prison-spice', title:'Stone Town + Prison Island + Spice Farm', duration:'', price:120, groupType:'Private • Minimum 2 people • Price unit confirmation needed', startingLocation:'Zanzibar', description:'A private combination of heritage, Prison Island and Zanzibar spice traditions.', heroImage:'/SingleTour/stone-town-prison-spice.jpg', destinations:[{id:1,name:'Stone Town',location:'Stone Town',description:'Explore historic Stone Town.',highlights:['Heritage','Markets'],image:'/SingleTour/town1.jpeg'},{id:2,name:'Prison Island',location:'Prison Island',description:'Visit Prison Island and giant tortoises.',highlights:['Island','Tortoises'],image:'/SingleTour/prison1.jpeg'},{id:3,name:'Spice Farm',location:'Zanzibar Spice Farms',description:'Discover Zanzibar spices and traditions.',highlights:['Spices','Farm'],image:'/SingleTour/spice1.jpeg'}], itinerary:[], included:[], notIncluded:[], gallery:['/SingleTour/town2.jpg','/SingleTour/town3.jpeg','/SingleTour/prison2.jpeg','/SingleTour/prison3.jpeg','/SingleTour/spice 2.jpeg','/SingleTour/spice2.jpeg'] },
+  'jozani-rock-salam-cave': { id:'jozani-rock-salam-cave', title:'Jozani Forest + The Rock Restaurant + Salam Cave', duration:'', price:120, groupType:'Private • Minimum 2 people • Price unit confirmation needed', startingLocation:'Zanzibar', description:'A private combination of Jozani Forest, The Rock Restaurant and Salam Cave.', heroImage:'/SingleTour/jozani-rock-salam-cave.jpg', destinations:[{id:1,name:'Jozani Forest',location:'Jozani',description:'Explore Jozani Forest.',highlights:['Forest','Wildlife'],image:'/SingleTour/jozani1.jpeg'},{id:2,name:'The Rock Restaurant',location:'Michamvi',description:'Visit the iconic Rock Restaurant setting.',highlights:['Ocean restaurant','Views'],image:'/SingleTour/the-rock-restaurant1.jpeg'},{id:3,name:'Salam Cave',location:'Zanzibar',description:'Enjoy the natural cave swimming experience.',highlights:['Cave','Swimming'],image:'/SingleTour/salamcave1.jpeg'}], itinerary:[], included:[], notIncluded:[], gallery:['/SingleTour/jozani2.jpeg','/SingleTour/jozani3.jpeg','/SingleTour/the-rock-restaurant2.jpeg','/SingleTour/the-rock-restaurant3.jpeg','/SingleTour/salamcave2.jpeg','/SingleTour/salamcave3.webp'] },
+  'salam-maalum-cuza-caves': { id:'salam-maalum-cuza-caves', title:'Salam Cave + Maalum Cave + Cuza Cave', duration:'', price:120, groupType:'Minimum 2 people • Type confirmation needed', startingLocation:'Zanzibar', description:'Explore three Zanzibar cave destinations in one full-day package.', heroImage:'/SingleTour/salam-maalum-cuza-caves.jpg', destinations:[{id:1,name:'Salam Cave',location:'Zanzibar',description:'Visit Salam Cave.',highlights:['Cave','Swimming'],image:'/SingleTour/salamcave1.jpeg'},{id:2,name:'Maalum Cave',location:'Zanzibar',description:'Visit Maalum Cave.',highlights:['Natural cave','Swimming'],image:'/SingleTour/maalum-cave1.jpeg'},{id:3,name:'Cuza Cave',location:'Zanzibar',description:'Visit Cuza Cave.',highlights:['Cave','Nature'],image:'/SingleTour/cuza-cave1.jpeg'}], itinerary:[], included:[], notIncluded:[], gallery:['/SingleTour/salamcave2.jpeg','/SingleTour/salamcave3.webp','/SingleTour/maalum-cave2.jpg','/SingleTour/maalum-cave3.jpeg','/SingleTour/cuza-cave2.jpeg','/SingleTour/cuza-cave3.jpeg'] },
+  'fukuchani-spice-stone-town': { id:'fukuchani-spice-stone-town', title:'Fukuchani Cave + Spice Farm + Stone Town', duration:'', price:100, groupType:'Private • Minimum 2 people • Price unit confirmation needed', startingLocation:'Zanzibar', description:'A private combination of Fukuchani Cave, spice culture and Stone Town.', heroImage:'/SingleTour/fukuchani-spice-stone-town.jpg', destinations:[{id:1,name:'Fukuchani Cave',location:'Fukuchani',description:'Visit Fukuchani Cave.',highlights:['Cave','Nature'],image:'/SingleTour/fukuchani-cave.1.jpeg'},{id:2,name:'Spice Farm',location:'Zanzibar Spice Farms',description:'Discover Zanzibar spices.',highlights:['Spices','Farm walk'],image:'/SingleTour/spice1.jpeg'},{id:3,name:'Stone Town',location:'Stone Town',description:'Explore historic Stone Town.',highlights:['Heritage','Architecture'],image:'/SingleTour/town1.jpeg'}], itinerary:[], included:[], notIncluded:[], gallery:['/SingleTour/fukuchani-cave.2.jpg','/SingleTour/fukuchani-cave.3.jpeg','/SingleTour/spice 2.jpeg','/SingleTour/spice2.jpeg','/SingleTour/town2.jpg','/SingleTour/town3.jpeg'] },
+  'stone-town-prison-island': { id:'stone-town-prison-island', title:'Stone Town + Prison Island', duration:'', price:110, groupType:'Private • Minimum 2 people', startingLocation:'Zanzibar', description:'A private heritage and island experience.', heroImage:'/SingleTour/stone-town-prison-island.jpg', destinations:[{id:1,name:'Stone Town',location:'Stone Town',description:'Explore historic Stone Town.',highlights:['Heritage','Culture'],image:'/SingleTour/town1.jpeg'},{id:2,name:'Prison Island',location:'Prison Island',description:'Visit Prison Island and its giant tortoises.',highlights:['Island','Tortoises'],image:'/SingleTour/prison1.jpeg'}], itinerary:[], included:[], notIncluded:[], gallery:['/SingleTour/town2.jpg','/SingleTour/town3.jpeg','/SingleTour/prison2.jpeg','/SingleTour/prison3.jpeg'] },
+  'nakupenda-stone-town': { id:'nakupenda-stone-town', title:'Nakupenda Sandbank + Stone Town', duration:'', price:110, groupType:'Booking condition confirmation needed', startingLocation:'Zanzibar', description:'A full-day combination of Nakupenda Sandbank and Stone Town.', heroImage:'/SingleTour/nakupenda-stone-town.jpg', destinations:[{id:1,name:'Nakupenda Sandbank',location:'Nakupenda',description:'Relax on Nakupenda Sandbank.',highlights:['Sandbank','Ocean'],image:'/SingleTour/nakupenda1.jpg'},{id:2,name:'Stone Town',location:'Stone Town',description:'Explore Stone Town.',highlights:['Heritage','Culture'],image:'/SingleTour/town1.jpeg'}], itinerary:[], included:[], notIncluded:[], gallery:['/SingleTour/nakupenda2.jpeg','/SingleTour/nakupenda3.jpeg','/SingleTour/town2.jpg','/SingleTour/town3.jpeg'] },
+  'prison-island-nakupenda': { id:'prison-island-nakupenda', title:'Prison Island + Nakupenda Sandbank', duration:'', price:115, groupType:'Booking condition confirmation needed', startingLocation:'Zanzibar', description:'Visit Prison Island and Nakupenda Sandbank in one day.', heroImage:'/SingleTour/prison-island-nakupenda.jpg', destinations:[{id:1,name:'Prison Island',location:'Prison Island',description:'Visit the historic island.',highlights:['Tortoises','History'],image:'/SingleTour/prison1.jpeg'},{id:2,name:'Nakupenda Sandbank',location:'Nakupenda',description:'Relax on the sandbank.',highlights:['Sandbank','Swimming'],image:'/SingleTour/nakupenda1.jpg'}], itinerary:[], included:[], notIncluded:[], gallery:['/SingleTour/prison2.jpeg','/SingleTour/prison3.jpeg','/SingleTour/nakupenda2.jpeg','/SingleTour/nakupenda3.jpeg'] },
+  'spice-stone-town': { id:'spice-stone-town', title:'Spice Tour + Stone Town', duration:'', price:100, groupType:'Booking condition confirmation needed', startingLocation:'Zanzibar', description:'Combine Zanzibar spice culture with Stone Town.', heroImage:'/SingleTour/spice-stone-town.jpg', destinations:[{id:1,name:'Spice Tour',location:'Zanzibar Spice Farms',description:'Discover aromatic spices.',highlights:['Spices','Farm'],image:'/SingleTour/spice1.jpeg'},{id:2,name:'Stone Town',location:'Stone Town',description:'Explore historic Stone Town.',highlights:['Heritage','Culture'],image:'/SingleTour/town1.jpeg'}], itinerary:[], included:[], notIncluded:[], gallery:['/SingleTour/spice 2.jpeg','/SingleTour/spice2.jpeg','/SingleTour/town2.jpg','/SingleTour/town3.jpeg'] },
+  'spice-nakupenda': { id:'spice-nakupenda', title:'Spice Tour + Nakupenda Sandbank', duration:'', price:100, groupType:'Booking condition confirmation needed', startingLocation:'Zanzibar', description:'Combine spice culture with Nakupenda Sandbank.', heroImage:'/SingleTour/spice-nakupenda.jpg', destinations:[{id:1,name:'Spice Tour',location:'Zanzibar Spice Farms',description:'Discover Zanzibar spices.',highlights:['Spices','Farm'],image:'/SingleTour/spice1.jpeg'},{id:2,name:'Nakupenda Sandbank',location:'Nakupenda',description:'Relax on Nakupenda Sandbank.',highlights:['Sandbank','Swimming'],image:'/SingleTour/nakupenda1.jpg'}], itinerary:[], included:[], notIncluded:[], gallery:['/SingleTour/spice 2.jpeg','/SingleTour/spice2.jpeg','/SingleTour/nakupenda2.jpeg','/SingleTour/nakupenda3.jpeg'] },
+  'jozani-spice-farm': { id:'jozani-spice-farm', title:'Jozani Forest + Spice Tour', duration:'', price:100, groupType:'Booking condition confirmation needed', startingLocation:'Zanzibar', description:'Discover Jozani Forest and Zanzibar spice traditions.', heroImage:'/SingleTour/jozani-spice-farm.jpg', destinations:[{id:1,name:'Jozani Forest',location:'Jozani',description:'Explore Jozani Forest.',highlights:['Forest','Wildlife'],image:'/SingleTour/jozani1.jpeg'},{id:2,name:'Spice Tour',location:'Zanzibar Spice Farms',description:'Discover Zanzibar spices.',highlights:['Spices','Farm'],image:'/SingleTour/spice1.jpeg'}], itinerary:[], included:[], notIncluded:[], gallery:['/SingleTour/jozani2.jpeg','/SingleTour/jozani3.jpeg','/SingleTour/spice 2.jpeg','/SingleTour/spice2.jpeg'] },
+  'jozani-stone-town': { id:'jozani-stone-town', title:'Jozani Forest + Stone Town', duration:'', price:100, groupType:'Booking condition confirmation needed', startingLocation:'Zanzibar', description:'A nature and cultural combination of Jozani and Stone Town.', heroImage:'/SingleTour/jozani-stone-town.jpg', destinations:[{id:1,name:'Jozani Forest',location:'Jozani',description:'Explore Jozani Forest.',highlights:['Forest','Wildlife'],image:'/SingleTour/jozani1.jpeg'},{id:2,name:'Stone Town',location:'Stone Town',description:'Explore historic Stone Town.',highlights:['Heritage','Culture'],image:'/SingleTour/town1.jpeg'}], itinerary:[], included:[], notIncluded:[], gallery:['/SingleTour/jozani2.jpeg','/SingleTour/jozani3.jpeg','/SingleTour/town2.jpg','/SingleTour/town3.jpeg'] },
+  'deep-sea-fishing-dolphins': { id:'deep-sea-fishing-dolphins', title:'Deep Sea Fishing + Dolphins + Snorkeling', duration:'', price:300, groupType:'Price unit and booking condition confirmation needed', startingLocation:'Zanzibar Ocean', description:'A full-day ocean package combining fishing, dolphins and snorkeling.', heroImage:'/SingleTour/deep-sea-fishing-dolphins.jpg', destinations:[{id:1,name:'Deep Sea Fishing',location:'Indian Ocean',description:'Enjoy deep sea fishing in Zanzibar waters.',highlights:['Fishing','Ocean'],image:'/SingleTour/deep-sea-fishing1.jpg'},{id:2,name:'Dolphins',location:'Zanzibar Ocean',description:'Experience dolphin viewing.',highlights:['Dolphins','Ocean'],image:'/SingleTour/dolphins1.jpeg'},{id:3,name:'Snorkeling',location:'Zanzibar Ocean',description:'Enjoy snorkeling.',highlights:['Snorkeling','Marine life'],image:'/SingleTour/mnemba1.jpeg'}], itinerary:[], included:[], notIncluded:[], gallery:['/SingleTour/deep-sea-fishing2.jpeg','/SingleTour/deep-sea-fishing3.jpeg','/SingleTour/dolphin2.jpeg','/SingleTour/dolphin3.jpeg','/SingleTour/mnnemba2.jpg','/SingleTour/mnemba3.jpg'] },
+  'quad-jetski-kayak-drone': { id:'quad-jetski-kayak-drone', title:'Quad Biking + Jet Ski Riding + Glass Kayak with Drone', duration:'', price:200, groupType:'For 2 people', startingLocation:'Zanzibar', description:'An adventurous package for two people combining quad biking, Jet Ski and Glass Kayak with drone.', heroImage:'/SingleTour/quad-jetski-kayak-drone.jpg', destinations:[{id:1,name:'Quad Biking',location:'Zanzibar',description:'Experience quad biking.',highlights:['Quad','Adventure'],image:'/SingleTour/quad-biking.1.jpeg'},{id:2,name:'Jet Ski Riding',location:'Zanzibar',description:'Enjoy Jet Ski riding.',highlights:['Jet Ski','Ocean'],image:'/SingleTour/jet-ski1.jpeg'},{id:3,name:'Glass Kayak with Drone',location:'Zanzibar',description:'Explore in a glass kayak and enjoy the drone experience.',highlights:['Glass kayak','Drone'],image:'/SingleTour/glass-kayak1.jpeg'}], itinerary:[], included:[], notIncluded:[], gallery:['/SingleTour/quad-biking.2.jpeg','/SingleTour/quad-biking.3.jpeg','/SingleTour/jet-ski2.jpg','/SingleTour/jet-ski3.jpeg','/SingleTour/glass-kayak2.jpeg','/SingleTour/glass-kayak3.avif'] },
+  'mnemba-full-day-snorkeling': { id:'mnemba-full-day-snorkeling', title:'Full-Day Snorkeling Trip to Mnemba Island + Lunch', duration:'', price:60, groupType:'Price unit and booking condition confirmation needed', startingLocation:'Mnemba Island', description:'A full-day snorkeling trip to Mnemba Island with lunch.', heroImage:'/SingleTour/mnemba-full-day-snorkeling.jpg', destinations:[{id:1,name:'Mnemba Island Snorkeling',location:'Mnemba Island',description:'Enjoy a full-day snorkeling experience.',highlights:['Snorkeling','Mnemba'],image:'/SingleTour/mnemba1.jpeg'},{id:2,name:'Lunch',location:'Mnemba Island',description:'Lunch is included in this full-day combination.',highlights:['Lunch','Island'],image:'/SingleTour/paje.jpeg'}], itinerary:[], included:[], notIncluded:[], gallery:['/SingleTour/mnnemba2.jpg','/SingleTour/mnemba3.jpg','/SingleTour/paje.jpeg'] }
 };
 
 // ==========================================
@@ -158,7 +42,7 @@ const allTripsData = {
 const FullPackageDetails = () => {
   const { language } = useLanguage();
   const { id } = useParams();
-  const trip = allTripsData[id] || allTripsData['mnemba-stone-town-forodhani'];
+  const trip = allTripsData[id] || allTripsData['dolphins-snorkeling-starfish'];
 
   // Slideshow State
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -184,7 +68,7 @@ const FullPackageDetails = () => {
 
   const totalSlides = trip.destinations.length;
   const currentDestination = trip.destinations[currentIndex];
-  const heroImage = id === 'stone-town-heritage' ? heroAssets.stoneTown : id === 'safari-blue' ? heroAssets.beach : heroAssets.snorkeling;
+  const heroImage = trip.heroImage || trip.destinations[0]?.image || heroAssets.snorkeling;
 
   // Slideshow logic
   const nextSlide = useCallback(() => setCurrentIndex((prev) => (prev + 1) % totalSlides), [totalSlides]);
@@ -260,11 +144,11 @@ const FullPackageDetails = () => {
     <div className="min-h-screen bg-[#fcfdfa] font-sans pb-24">
       
       {/* ================= HERO SLIDER ================= */}
-      <div className="mobile-hero mobile-hero-slider relative w-full h-[400px] md:h-[500px] bg-[#10243A] overflow-hidden">
+      <div className="mobile-hero mobile-hero-slider relative w-full h-[400px] md:h-[500px] bg-[#087443] overflow-hidden">
         {/* Slides */}
         <div className="absolute inset-0">
           <img src={heroImage} alt={`${trip.title} scenery`} className="mobile-hero-image w-full h-full object-cover" />
-          <div className="mobile-hero-overlay absolute inset-0 bg-gradient-to-t from-[#10243A] via-[#10243A]/40 to-transparent"></div>
+          <div className="mobile-hero-overlay absolute inset-0 bg-gradient-to-t from-[#087443]/85 via-[#087443]/35 to-black/10"></div>
         </div>
 
         {/* Hero Content */}
@@ -280,8 +164,12 @@ const FullPackageDetails = () => {
             {trip.description}
           </p>
           <div className="flex items-center gap-4 text-sm font-semibold text-white">
-            <span className="flex items-center gap-1.5 bg-white/10 px-3 py-1 rounded-full backdrop-blur-sm"><Clock size={16} className="text-[#F5B91B]" /> {trip.duration}</span>
-            <span className="flex items-center gap-1.5 bg-white/10 px-3 py-1 rounded-full backdrop-blur-sm"><Star size={16} className="text-[#F5B91B]" fill="currentColor" /> {trip.price} / person</span>
+            {trip.duration && <span className="flex items-center gap-1.5 bg-white/10 px-3 py-1 rounded-full backdrop-blur-sm"><Clock size={16} className="text-[#F5B91B]" /> {trip.duration}</span>}
+            {trip.privatePrice ? (
+              <span className="flex items-center gap-1.5 bg-white/10 px-3 py-1 rounded-full backdrop-blur-sm"><Star size={16} className="text-[#F5B91B]" fill="currentColor" /> Sharing ${trip.price} • Private ${trip.privatePrice}</span>
+            ) : (
+              <span className="flex items-center gap-1.5 bg-white/10 px-3 py-1 rounded-full backdrop-blur-sm"><Star size={16} className="text-[#F5B91B]" fill="currentColor" /> ${trip.price}</span>
+            )}
           </div>
         </div>
 
@@ -307,75 +195,81 @@ const FullPackageDetails = () => {
             <p className="text-gray-600 mb-6 leading-relaxed">{trip.description}</p>
             
             <ul className="space-y-3 text-sm">
-              <li className="flex items-center gap-2 text-gray-700"><Clock size={16} className="text-[#087443]" /> <span className="font-semibold">Duration:</span> {trip.duration}</li>
+              {trip.duration && <li className="flex items-center gap-2 text-gray-700"><Clock size={16} className="text-[#087443]" /> <span className="font-semibold">Duration:</span> {trip.duration}</li>}
               <li className="flex items-center gap-2 text-gray-700"><MapPin size={16} className="text-[#087443]" /> <span className="font-semibold">Destinations:</span> {trip.destinations.map(d => d.name).join(', ')}</li>
-              <li className="flex items-center gap-2 text-gray-700"><Users size={16} className="text-[#087443]" /> <span className="font-semibold">Tour Type:</span> {trip.groupType}</li>
-              <li className="flex items-center gap-2 text-gray-700"><Sun size={16} className="text-[#087443]" /> <span className="font-semibold">Best Season:</span> {trip.bestSeason}</li>
-              <li className="flex items-center gap-2 text-gray-700"><Star size={16} className="text-[#087443]" /> <span className="font-semibold">Starting From:</span> ${trip.price} per person</li>
+              <li className="flex items-center gap-2 text-gray-700"><Users size={16} className="text-[#087443]" /> <span className="font-semibold">Booking:</span> {trip.groupType}</li>
+              {trip.privatePrice ? (
+                <li className="flex items-center gap-2 text-gray-700"><Star size={16} className="text-[#087443]" /> <span className="font-semibold">Price:</span> Sharing ${trip.price} per person • Private ${trip.privatePrice}</li>
+              ) : (
+                <li className="flex items-center gap-2 text-gray-700"><Star size={16} className="text-[#087443]" /> <span className="font-semibold">Price:</span> ${trip.price}</li>
+              )}
             </ul>
           </div>
 
           {/* Right: Booking Card */}
-          <div className="bg-[#10243A] text-white rounded-2xl p-6 md:p-8 shadow-lg relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-[#F5B91B] rounded-full mix-blend-overlay opacity-20 -translate-y-1/2 translate-x-1/2"></div>
-            
+          <div className="bg-[#f8fbf9] text-[#10243A] rounded-2xl p-6 md:p-8 shadow-lg border border-gray-100 relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-[#087443] rounded-full mix-blend-overlay opacity-10 -translate-y-1/2 translate-x-1/2"></div>
+
             <div className="flex items-center gap-2 mb-6">
-              <CalendarDays size={20} className="text-[#F5B91B]" />
-              <h2 className="text-xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>Book Your Adventure</h2>
+              <CalendarDays size={20} className="text-[#087443]" />
+              <h2 className="text-xl font-bold text-[#10243A]" style={{ fontFamily: "'Playfair Display', serif" }}>Book Your Adventure</h2>
             </div>
 
             <form ref={bookingFormRef} onSubmit={handleReviewBooking} className="space-y-4">
               <div>
-                <label htmlFor="package-date" className="block text-xs font-semibold mb-1 text-gray-300">Travel Date</label>
-                <TravelDateInput id="package-date" value={formData.date} dark onDateChange={(date) => setFormData((current) => ({ ...current, date }))} />
+                <label htmlFor="package-date" className="block text-xs font-semibold mb-1 text-[#10243A]">Travel Date</label>
+                <TravelDateInput id="package-date" value={formData.date} onDateChange={(date) => setFormData((current) => ({ ...current, date }))} />
               </div>
               
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="package-adults" className="block text-xs font-semibold mb-1 text-gray-300">Adults</label>
-                  <input id="package-adults" required type="number" min="1" name="adults" value={formData.adults} onChange={handleInputChange} className="w-full bg-white/10 border border-white/20 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-[#F5B91B]" />
+                  <label htmlFor="package-adults" className="block text-xs font-semibold mb-1 text-[#10243A]">Adults</label>
+                  <input id="package-adults" required type="number" min="1" name="adults" value={formData.adults} onChange={handleInputChange} className="w-full rounded-lg border border-gray-200 bg-white p-2.5 text-sm text-[#10243A] focus:border-[#087443] focus:outline-none" />
                 </div>
                 <div>
-                  <label htmlFor="package-children" className="block text-xs font-semibold mb-1 text-gray-300">Children</label>
-                  <input id="package-children" required type="number" min="0" name="children" value={formData.children} onChange={handleInputChange} className="w-full bg-white/10 border border-white/20 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-[#F5B91B]" />
+                  <label htmlFor="package-children" className="block text-xs font-semibold mb-1 text-[#10243A]">Children</label>
+                  <input id="package-children" required type="number" min="0" name="children" value={formData.children} onChange={handleInputChange} className="w-full rounded-lg border border-gray-200 bg-white p-2.5 text-sm text-[#10243A] focus:border-[#087443] focus:outline-none" />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="package-pickup" className="block text-xs font-semibold mb-1 text-gray-300">Pickup Location</label>
-                <input id="package-pickup" type="text" name="pickup" placeholder="Your hotel name..." value={formData.pickup} onChange={handleInputChange} className="w-full bg-white/10 border border-white/20 rounded-lg p-2.5 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-[#F5B91B]" />
+                <label htmlFor="package-pickup" className="block text-xs font-semibold mb-1 text-[#10243A]">Pickup Location</label>
+                <input id="package-pickup" type="text" name="pickup" placeholder="Your hotel name..." value={formData.pickup} onChange={handleInputChange} className="w-full rounded-lg border border-gray-200 bg-white p-2.5 text-sm text-[#10243A] placeholder-gray-400 focus:border-[#087443] focus:outline-none" />
               </div>
 
               <div>
-                <label htmlFor="package-name" className="block text-xs font-semibold mb-1 text-gray-300">Full Name *</label>
-                <div className="relative"><User size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/50" /><input id="package-name" required autoComplete="name" type="text" name="fullName" placeholder="Your full name" value={formData.fullName} onChange={handleInputChange} className="w-full rounded-lg border border-white/20 bg-white/10 p-2.5 pl-9 text-sm text-white placeholder-gray-400 focus:border-[#F5B91B] focus:outline-none" /></div>
+                <label htmlFor="package-name" className="block text-xs font-semibold mb-1 text-[#10243A]">Full Name *</label>
+                <div className="relative"><User size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#087443]" /><input id="package-name" required autoComplete="name" type="text" name="fullName" placeholder="Your full name" value={formData.fullName} onChange={handleInputChange} className="w-full rounded-lg border border-gray-200 bg-white p-2.5 pl-9 text-sm text-[#10243A] placeholder-gray-400 focus:border-[#087443] focus:outline-none" /></div>
               </div>
               <div>
-                <label htmlFor="package-email" className="block text-xs font-semibold mb-1 text-gray-300">Email Address *</label>
-                <div className="relative"><Mail size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/50" /><input id="package-email" required autoComplete="email" type="email" name="email" placeholder="you@example.com" value={formData.email} onChange={handleInputChange} className="w-full rounded-lg border border-white/20 bg-white/10 p-2.5 pl-9 text-sm text-white placeholder-gray-400 focus:border-[#F5B91B] focus:outline-none" /></div>
+                <label htmlFor="package-email" className="block text-xs font-semibold mb-1 text-[#10243A]">Email Address *</label>
+                <div className="relative"><Mail size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#087443]" /><input id="package-email" required autoComplete="email" type="email" name="email" placeholder="you@example.com" value={formData.email} onChange={handleInputChange} className="w-full rounded-lg border border-gray-200 bg-white p-2.5 pl-9 text-sm text-[#10243A] placeholder-gray-400 focus:border-[#087443] focus:outline-none" /></div>
               </div>
               <div>
-                <label htmlFor="package-phone" className="block text-xs font-semibold mb-1 text-gray-300">WhatsApp / Phone *</label>
-                <div className="relative"><Phone size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/50" /><input id="package-phone" required autoComplete="tel" type="tel" name="phone" placeholder="+255..." value={formData.phone} onChange={handleInputChange} className="w-full rounded-lg border border-white/20 bg-white/10 p-2.5 pl-9 text-sm text-white placeholder-gray-400 focus:border-[#F5B91B] focus:outline-none" /></div>
+                <label htmlFor="package-phone" className="block text-xs font-semibold mb-1 text-[#10243A]">WhatsApp / Phone *</label>
+                <div className="relative"><Phone size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#087443]" /><input id="package-phone" required autoComplete="tel" type="tel" name="phone" placeholder="+255..." value={formData.phone} onChange={handleInputChange} className="w-full rounded-lg border border-gray-200 bg-white p-2.5 pl-9 text-sm text-[#10243A] placeholder-gray-400 focus:border-[#087443] focus:outline-none" /></div>
               </div>
 
               <div>
-                <label htmlFor="package-requests" className="block text-xs font-semibold mb-1 text-gray-300">Special Requests</label>
-                <textarea id="package-requests" name="requests" placeholder="Any special requests..." value={formData.requests} onChange={handleInputChange} rows="2" className="w-full bg-white/10 border border-white/20 rounded-lg p-2.5 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-[#F5B91B]"></textarea>
+                <label htmlFor="package-requests" className="block text-xs font-semibold mb-1 text-[#10243A]">Special Requests</label>
+                <textarea id="package-requests" name="requests" placeholder="Any special requests..." value={formData.requests} onChange={handleInputChange} rows="2" className="w-full rounded-lg border border-gray-200 bg-white p-2.5 text-sm text-[#10243A] placeholder-gray-400 focus:border-[#087443] focus:outline-none"></textarea>
               </div>
 
-              <div className="bg-white/10 rounded-xl p-3 text-center border border-white/10">
-                <span className="text-xs text-gray-300 block">Total Starting From</span>
-                <span className="text-2xl font-bold text-[#F5B91B]">${trip.price}</span>
-                <span className="text-xs text-gray-300"> per person</span>
+              <div className="rounded-xl border border-[#087443]/10 bg-white p-3 text-center">
+                <span className="block text-xs text-gray-500">Package Price</span>
+                {trip.privatePrice ? (
+                  <span className="text-xl font-bold text-[#087443]">Sharing ${trip.price} / person • Private ${trip.privatePrice}</span>
+                ) : (
+                  <span className="text-2xl font-bold text-[#087443]">${trip.price}</span>
+                )}
               </div>
 
-              <button type="submit" className="w-full flex items-center justify-center gap-2 bg-[#087443] text-white font-bold py-3 rounded-full hover:bg-green-800 transition shadow-md">
+              <button type="submit" className="flex w-full items-center justify-center gap-2 rounded-full bg-[#087443] py-3 font-bold text-white shadow-md transition hover:bg-green-800">
                 <CheckCircle2 size={18} /> Review Booking Receipt
               </button>
-              
-              <div className="text-center text-[10px] text-gray-400 mt-2 flex items-center justify-center gap-1">
-                <CheckCircle2 size={12} /> Secure & Easy Booking
+
+              <div className="mt-2 flex items-center justify-center gap-1 text-center text-[10px] text-gray-500">
+                <CheckCircle2 size={12} /> Secure &amp; Easy Booking
               </div>
             </form>
           </div>
@@ -383,142 +277,129 @@ const FullPackageDetails = () => {
       </div>
 
       {/* ================= 2. DESTINATIONS SLIDESHOW ================= */}
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 mt-12">
-        <div className="flex items-center gap-2 mb-6">
+      <div className="mx-auto mt-12 max-w-[1440px] px-6 md:px-12">
+        <div className="mb-6 flex items-center gap-2">
           <MapPin size={20} className="text-[#087443]" />
           <h2 className="text-2xl font-bold text-[#10243A]" style={{ fontFamily: "'Playfair Display', serif" }}>Destinations You Will Explore</h2>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col md:flex-row">
-          
-          {/* LEFT: Picha */}
-          <div className="relative w-full md:w-1/2 h-[300px] md:h-[400px]">
+        <div className="flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm md:flex-row">
+          <div className="relative h-[300px] w-full md:h-[400px] md:w-1/2">
             {trip.destinations.map((dest, index) => (
-              <div 
-                key={dest.id} 
-                className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${index === currentIndex ? 'opacity-100 z-10' : 'opacity-0 z-0'}`}
-              >
-                <img src={dest.image} alt={dest.name} loading="lazy" decoding="async" className="w-full h-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+              <div key={dest.id} className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${index === currentIndex ? 'opacity-100 z-10' : 'opacity-0 z-0'}`}>
+                <img src={dest.image} alt={dest.name} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#10243A]/60 to-transparent"></div>
               </div>
             ))}
-            
-            <div className="absolute top-4 right-4 z-20 bg-black/50 backdrop-blur-md text-white px-3 py-1 rounded-full text-xs font-semibold border border-white/20">
+
+            <div className="absolute right-4 top-4 z-20 rounded-full border border-white/20 bg-black/50 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md">
               {String(currentIndex + 1).padStart(2, '0')} / {String(totalSlides).padStart(2, '0')}
             </div>
 
-            <button onClick={() => setIsPlaying(!isPlaying)} className="absolute top-4 left-4 z-20 bg-black/50 backdrop-blur-md text-white p-2 rounded-full border border-white/20 hover:bg-black/70 transition">
+            <button onClick={() => setIsPlaying(!isPlaying)} className="absolute left-4 top-4 z-20 rounded-full border border-white/20 bg-black/50 p-2 text-white backdrop-blur-md transition hover:bg-black/70">
               {isPlaying ? <Pause size={14} /> : <Play size={14} />}
             </button>
 
-            <button onClick={() => { prevSlide(); setIsPlaying(false); }} className="absolute left-2 top-1/2 -translate-y-1/2 z-20 bg-white/20 backdrop-blur-sm text-white p-2 rounded-full hover:bg-white/40 transition">
+            <button onClick={() => { prevSlide(); setIsPlaying(false); }} className="absolute left-2 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white/20 p-2 text-white backdrop-blur-sm transition hover:bg-white/40">
               <ChevronLeft size={20} />
             </button>
-            <button onClick={() => { nextSlide(); setIsPlaying(false); }} className="absolute right-2 top-1/2 -translate-y-1/2 z-20 bg-white/20 backdrop-blur-sm text-white p-2 rounded-full hover:bg-white/40 transition">
+            <button onClick={() => { nextSlide(); setIsPlaying(false); }} className="absolute right-2 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white/20 p-2 text-white backdrop-blur-sm transition hover:bg-white/40">
               <ChevronRight size={20} />
             </button>
 
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-2">
+            <div className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 gap-2">
               {trip.destinations.map((_, idx) => (
-                <button key={idx} onClick={() => goToSlide(idx)} className={`w-2.5 h-2.5 rounded-full transition-all ${idx === currentIndex ? 'bg-[#F5B91B] w-6' : 'bg-white/50 hover:bg-white'}`} />
+                <button key={idx} onClick={() => goToSlide(idx)} className={`h-2.5 rounded-full transition-all ${idx === currentIndex ? 'w-6 bg-[#F5B91B]' : 'w-2.5 bg-white/50 hover:bg-white'}`} />
               ))}
             </div>
           </div>
 
-          {/* RIGHT: Maelezo */}
-          <div className="w-full md:w-1/2 p-6 md:p-10 flex flex-col justify-center relative">
+          <div className="relative flex w-full flex-col justify-center p-6 md:w-1/2 md:p-10">
             <div className="mb-4">
-              <span className="inline-block bg-[#087443]/10 text-[#087443] text-xs font-bold px-3 py-1 rounded-full mb-3">{currentDestination.location}</span>
-              <h3 className="text-3xl font-bold text-[#10243A] mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>{currentDestination.name}</h3>
-              <p className="text-gray-600 leading-relaxed mb-6">{currentDestination.description}</p>
+              <span className="mb-3 inline-block rounded-full bg-[#087443]/10 px-3 py-1 text-xs font-bold text-[#087443]">{currentDestination.location}</span>
+              <h3 className="mb-3 text-3xl font-bold text-[#10243A]" style={{ fontFamily: "'Playfair Display', serif" }}>{currentDestination.name}</h3>
+              <p className="mb-6 leading-relaxed text-gray-600">{currentDestination.description}</p>
             </div>
 
             <div className="mb-6">
-              <h4 className="text-sm font-bold text-[#10243A] mb-3 flex items-center gap-2"><Star size={16} className="text-[#F5B91B]" /> Experience Highlights</h4>
+              <h4 className="mb-3 flex items-center gap-2 text-sm font-bold text-[#10243A]"><Star size={16} className="text-[#F5B91B]" /> Experience Highlights</h4>
               <div className="flex flex-wrap gap-2">
-                {currentDestination.highlights.map((h, i) => (
-                  <span key={i} className="bg-gray-50 text-gray-700 text-xs font-medium px-3 py-1.5 rounded-md border border-gray-200">{h}</span>
+                {currentDestination.highlights.map((highlight, index) => (
+                  <span key={index} className="rounded-md border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-700">{highlight}</span>
                 ))}
               </div>
             </div>
 
-            <div className="flex items-center gap-2 text-sm font-semibold text-gray-500 bg-gray-50 p-3 rounded-lg w-fit">
-              <Clock size={16} className="text-[#087443]" /> Approx. Time Spent: {currentDestination.timeSpent}
-            </div>
+            {currentDestination.timeSpent && (
+              <div className="flex w-fit items-center gap-2 rounded-lg bg-gray-50 p-3 text-sm font-semibold text-gray-500">
+                <Clock size={16} className="text-[#087443]" /> Approx. Time Spent: {currentDestination.timeSpent}
+              </div>
+            )}
           </div>
         </div>
       </div>
 
       {/* ================= 3. ITINERARY & 4. INCLUSIONS ================= */}
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 mt-12 grid grid-cols-1 lg:grid-cols-3 gap-8">
-        
-        <div className="lg:col-span-2 bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-gray-100">
-          <div className="flex items-center gap-2 mb-6">
-            <Clock size={20} className="text-[#087443]" />
-            <h2 className="text-xl font-bold text-[#10243A]" style={{ fontFamily: "'Playfair Display', serif" }}>Full Day Itinerary</h2>
+      <div className="mx-auto mt-12 grid max-w-[1440px] grid-cols-1 gap-8 px-6 md:px-12 lg:grid-cols-3">
+        {trip.itinerary?.length > 0 && (
+          <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm md:p-8 lg:col-span-2">
+            <div className="mb-6 flex items-center gap-2">
+              <Clock size={20} className="text-[#087443]" />
+              <h2 className="text-xl font-bold text-[#10243A]" style={{ fontFamily: "'Playfair Display', serif" }}>Full Day Itinerary</h2>
+            </div>
+            <div className="ml-3 space-y-8 border-l-2 border-[#F5B91B]/30 pb-4">
+              {trip.itinerary.map((item, index) => (
+                <div key={index} className="relative pl-8">
+                  <div className="absolute -left-[17px] top-0 z-10 flex h-8 w-8 items-center justify-center rounded-full border-4 border-white bg-[#087443] text-white shadow-sm">{item.icon}</div>
+                  <div className="mb-1 flex flex-col gap-2 sm:flex-row sm:items-center">
+                    <span className="rounded bg-[#F5B91B]/10 px-2 py-0.5 text-sm font-bold text-[#087443]">{item.time}</span>
+                    <h4 className="font-bold text-[#10243A]">{item.title}</h4>
+                  </div>
+                  <p className="text-sm text-gray-600">{item.desc}</p>
+                </div>
+              ))}
+            </div>
           </div>
-          
-          <div className="relative border-l-2 border-[#F5B91B]/30 ml-3 space-y-8 pb-4">
-            {trip.itinerary.map((item, index) => (
-              <div key={index} className="relative pl-8">
-                <div className="absolute -left-[17px] top-0 w-8 h-8 rounded-full bg-[#087443] text-white flex items-center justify-center border-4 border-white shadow-sm z-10">
-                  {item.icon}
-                </div>
-                <div className="flex flex-col sm:flex-row sm:items-center gap-2 mb-1">
-                  <span className="text-sm font-bold text-[#F5B91B] bg-[#F5B91B]/10 px-2 py-0.5 rounded">{item.time}</span>
-                  <h4 className="font-bold text-[#10243A]">{item.title}</h4>
-                </div>
-                <p className="text-gray-600 text-sm">{item.desc}</p>
+        )}
+
+        {(trip.included?.length > 0 || trip.notIncluded?.length > 0) && (
+          <div className="space-y-6">
+            {trip.included?.length > 0 && (
+              <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+                <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-[#087443]"><CheckCircle2 size={20} /> What&apos;s Included</h3>
+                <ul className="space-y-3">
+                  {trip.included.map((item, index) => (
+                    <li key={index} className="flex items-start gap-2 text-sm text-gray-700"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#087443]" /> {item}</li>
+                  ))}
+                </ul>
               </div>
-            ))}
-          </div>
-        </div>
+            )}
 
-        <div className="space-y-6">
-          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
-            <h3 className="text-lg font-bold text-[#087443] mb-4 flex items-center gap-2"><CheckCircle2 size={20} /> What's Included</h3>
-            <ul className="space-y-3">
-              {trip.included.map((item, i) => (
-                <li key={i} className="flex items-start gap-2 text-sm text-gray-700">
-                  <CheckCircle2 size={16} className="text-[#087443] shrink-0 mt-0.5" /> {item}
-                </li>
-              ))}
-            </ul>
+            {trip.notIncluded?.length > 0 && (
+              <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+                <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-rose-600"><XCircle size={20} /> What&apos;s Not Included</h3>
+                <ul className="space-y-3">
+                  {trip.notIncluded.map((item, index) => (
+                    <li key={index} className="flex items-start gap-2 text-sm text-gray-700"><XCircle size={16} className="mt-0.5 shrink-0 text-rose-500" /> {item}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
-
-          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
-            <h3 className="text-lg font-bold text-rose-600 mb-4 flex items-center gap-2"><XCircle size={20} /> What's Not Included</h3>
-            <ul className="space-y-3">
-              {trip.notIncluded.map((item, i) => (
-                <li key={i} className="flex items-start gap-2 text-sm text-gray-700">
-                  <XCircle size={16} className="text-rose-500 shrink-0 mt-0.5" /> {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        )}
       </div>
 
-      {/* ================= GALLERY ================= */}
-      {trip.gallery && trip.gallery.length > 0 && (
-        <div className="max-w-[1440px] mx-auto px-6 md:px-12 mt-12">
-          <h2 className="text-2xl font-bold text-[#10243A] mb-6" style={{ fontFamily: "'Playfair Display', serif" }}>
-            Photo Gallery
-          </h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+      {trip.gallery?.length > 0 && (
+        <div className="mx-auto mt-12 max-w-[1440px] px-6 md:px-12">
+          <h2 className="mb-6 text-2xl font-bold text-[#10243A]" style={{ fontFamily: "'Playfair Display', serif" }}>Photo Gallery</h2>
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
             {trip.gallery.map((image, index) => (
-              <img
-                key={index}
-                src={image}
-                alt={`${trip.title} gallery ${index + 1}`}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-48 md:h-64 rounded-xl object-cover"
-              />
+              <img key={index} src={image} alt={`${trip.title} gallery ${index + 1}`} loading="lazy" decoding="async" className="h-48 w-full rounded-xl object-cover md:h-64" />
             ))}
           </div>
         </div>
       )}
+
       <BookingReceipt open={receiptOpen} receipt={receiptData} onClose={() => setReceiptOpen(false)} onWhatsApp={handleWhatsAppBooking} onEmail={handleEmailQuote} />
     </div>
   );

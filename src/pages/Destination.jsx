@@ -14,86 +14,86 @@ const destinationsData = [
   {
     id: 'jozani-forest',
     name: 'Jozani Forest',
-    subtitle: 'Home to red colobus monkeys',
+    subtitle: 'Walk among rare red colobus monkeys and lush Zanzibar forest',
     category: 'Nature',
-    image: '/Trip/jozani.webp'
+    image: '/SingleTour/jozani1.jpeg'
   },
   {
     id: 'kendwa',
     name: 'Kendwa',
-    subtitle: 'Famous for full moon parties',
+    subtitle: 'Golden sunsets, turquoise water and lively beach evenings',
     category: 'Beaches',
     image: '/Trip/kendwa.jpeg'
   },
   {
     id: 'kizimkazi',
     name: 'Kizimkazi',
-    subtitle: 'Dolphin watching destination',
+    subtitle: 'Unwind on quiet beaches and discover dolphins offshore',
     category: 'Beaches',
-    image: '/Trip/kizimkazi.webp'
+    image: '/SingleTour/dolphins1.jpeg'
   },
   {
     id: 'lake-manyara',
     name: 'Lake Manyara National Park',
-    subtitle: 'Tree-climbing lions',
+    subtitle: 'Tree-climbing lions, flamingos and dramatic Rift Valley views',
     category: 'Safari',
-    image: 'https://images.unsplash.com/photo-1534567153574-2b12153a87f0?q=80&w=900&auto=format&fit=crop'
+    image: '/utalii4.jpeg'
   },
   {
     id: 'mikumi',
     name: 'Mikumi National Park',
-    subtitle: 'Wildlife and savannah',
+    subtitle: 'Open savannah wildlife and an unforgettable safari escape',
     category: 'Safari',
-    image: 'https://images.unsplash.com/photo-1456926631375-92c8ce872def?q=80&w=900&auto=format&fit=crop'
+    image: '/utali1.jpeg'
   },
   {
     id: 'mnemba-island',
     name: 'Mnemba Island',
-    subtitle: 'Private island with amazing marine life',
+    subtitle: 'Swim in crystal-clear waters with colourful tropical marine life',
     category: 'Islands',
-    image: '/Trip/mnemba.jpeg'
+    image: '/SingleTour/mnemba1.jpeg'
   },
   {
     id: 'mount-kilimanjaro',
     name: 'Mount Kilimanjaro',
-    subtitle: 'The roof of Africa',
+    subtitle: 'Africa’s highest peak and a truly iconic Tanzanian adventure',
     category: 'Safari',
-    image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=900&auto=format&fit=crop'
+    image: '/utalii2.jpeg'
   },
   {
     id: 'ngorongoro-crater',
     name: 'Ngorongoro Crater',
-    subtitle: 'Crater wildlife paradise',
+    subtitle: 'A magnificent wildlife haven inside a vast ancient crater',
     category: 'Safari',
-    image: 'https://images.unsplash.com/photo-1519066629447-267fffa62d4b?q=80&w=900&auto=format&fit=crop'
+    image: '/utalii3.jpeg'
   },
   {
     id: 'prison-island',
     name: 'Prison Island',
-    subtitle: 'Giant Aldabra tortoises',
+    subtitle: 'Meet giant Aldabra tortoises and explore fascinating island history',
     category: 'Islands',
-    image: '/Trip/prisonIland.jpg'
+    image: '/SingleTour/prison1.jpeg'
   },
   {
     id: 'stone-town',
     name: 'Stone Town',
-    subtitle: 'UNESCO World Heritage Site',
+    subtitle: 'Discover UNESCO streets, spice markets and timeless Swahili heritage',
     category: 'Cultural',
-    image: '/Trip/stonetown.jpeg'
+    image: '/SingleTour/town1.jpeg'
   },
   {
     id: 'nungwi-beach',
     name: 'Nungwi Beach',
-    subtitle: 'Stunning white sands & sunsets',
+    subtitle: 'White sands, warm Indian Ocean swimming and spectacular sunsets',
     category: 'Beaches',
-    image: '/Trip/kendwa.jpeg'
+    image: '/slider/hero%20hero1.png'
   },
   {
     id: 'the-rock',
     name: 'The Rock Restaurant',
-    subtitle: 'Iconic ocean dining experience',
+    subtitle: 'Iconic dining on a rock in the Indian Ocean at Michamvi',
     category: 'Dining',
-    image: '/Trip/forodhani.jpeg'
+    image: '/SingleTour/the-rock-restaurant1.jpeg'
   }
 ];
 
