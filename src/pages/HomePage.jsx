@@ -185,7 +185,7 @@ const HomePage = () => {
       <Packages showHero={false} showDestinations={false} />
 
       {/* ================= FULL PACKAGE SECTION ================= */}
-      <FullPackage />
+      <FullPackage showAll={false} />
 
       {/* ================= DESTINATION SECTION ================= */}
       <Destination showHero={false} />

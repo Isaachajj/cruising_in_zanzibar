@@ -17,8 +17,11 @@ const GlobalHeader = () => {
   const closeMobileMenu = () => setMobileMenuOpen(false);
   const isActive = (path) => {
     if (path === '/') return pathname === '/';
-    if (path === '/card-tour') return pathname === path || pathname.startsWith('/tour/') || pathname.startsWith('/full-day-trip/');
-    if (path === '/packages') return pathname === path || pathname.startsWith('/safari/') || pathname.startsWith('/full-package');
+    if (path === '/card-tour') {
+      return pathname === path
+        || pathname.startsWith('/tour/');
+    }
+    if (path === '/packages') return pathname === path || pathname.startsWith('/safari/');
     return pathname === path;
   };
   const navClass = (path) => `group relative rounded-md px-3 py-1.5 transition-colors duration-200 after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[2px] after:origin-left after:scale-x-0 after:bg-[#2e8b57] after:transition-transform after:duration-300 hover:after:scale-x-100 ${isActive(path) ? 'bg-[#1b5e36] text-white' : 'text-[#333] hover:text-[#1b5e36]'}`;

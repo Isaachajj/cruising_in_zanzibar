@@ -1,5 +1,6 @@
 // src/components/FullDayTrips.jsx
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import heroImages from '../config/heroImages';
 import { 
   Star, ArrowRight, Clock, MapPin, 
   Waves, Ship, Camera, TreePalm, 
@@ -10,31 +11,59 @@ import {
 // 1. DATA YA FULL-DAY TRIPS
 // ==========================================
 const fullDayTripsData = [
-  { id:'dolphins-snorkeling-starfish', badge:'Sharing', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/dolphins1.jpeg', price:45, priceLabel:'per person', title:'Dolphins Tour + Snorkeling + Starfish Watching', description:'A sharing full-day ocean experience combining dolphins, snorkeling and starfish watching.', location:'Zanzibar Ocean', features:[{icon:<Waves size={18}/>,label:'Dolphins'},{icon:<Waves size={18}/>,label:'Snorkeling'},{icon:<Camera size={18}/>,label:'Starfish'}], bookingType:'Sharing' },
-  { id:'stone-town-prison-nakupenda', badge:'Private & Sharing', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/town1.jpeg', price:85, priceLabel:'sharing / person', privatePrice:120, privateLabel:'private', title:'Stone Town + Prison Island + Nakupenda Sandbank', description:'Discover Zanzibar heritage, giant tortoises and a beautiful sandbank in one full-day package.', location:'Stone Town • Prison Island • Nakupenda', features:[{icon:<Landmark size={18}/>,label:'Stone Town'},{icon:<TreePalm size={18}/>,label:'Prison Island'},{icon:<Waves size={18}/>,label:'Nakupenda'}], bookingType:'Sharing $85/person • Private $120 • Minimum 2 people' },
-  { id:'jozani-stone-town-prison', badge:'Private', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/jozani1.jpeg', price:145, priceLabel:'per person', title:'Jozani Forest + Stone Town + Prison Island', description:'A private full-day journey through forest wildlife, historic Stone Town and Prison Island.', location:'Jozani • Stone Town • Prison Island', features:[{icon:<TreePalm size={18}/>,label:'Jozani'},{icon:<Landmark size={18}/>,label:'Stone Town'},{icon:<Camera size={18}/>,label:'Prison Island'}], bookingType:'Private • Minimum 2 people' },
-  { id:'spice-jozani-salam-cave', badge:'Private', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/spice1.jpeg', price:120, priceLabel:'per person', title:'Spice Farm + Jozani Forest + Salam Cave', description:'Experience Zanzibar spices, forest nature and a natural cave swimming experience in one day.', location:'Spice Farm • Jozani • Salam Cave', features:[{icon:<Store size={18}/>,label:'Spice Farm'},{icon:<TreePalm size={18}/>,label:'Jozani'},{icon:<Waves size={18}/>,label:'Salam Cave'}], bookingType:'Private • Minimum 2 people' },
-  { id:'stone-town-prison-spice', badge:'Private', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/prison1.jpeg', price:120, priceLabel:'price confirmation', title:'Stone Town + Prison Island + Spice Farm', description:'A private combination of cultural heritage, historic Prison Island and Zanzibar spice traditions.', location:'Stone Town • Prison Island • Spice Farm', features:[{icon:<Landmark size={18}/>,label:'Stone Town'},{icon:<Camera size={18}/>,label:'Prison Island'},{icon:<Store size={18}/>,label:'Spice Farm'}], bookingType:'Private • Minimum 2 people • Price unit confirmation needed' },
-  { id:'jozani-rock-salam-cave', badge:'Private', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/jozani1.jpeg', price:120, priceLabel:'price confirmation', title:'Jozani Forest + The Rock Restaurant + Salam Cave', description:'A private full-day combination of Zanzibar forest, an iconic restaurant and cave swimming.', location:'Jozani • Rock Restaurant • Salam Cave', features:[{icon:<TreePalm size={18}/>,label:'Jozani'},{icon:<Sun size={18}/>,label:'Rock'},{icon:<Waves size={18}/>,label:'Salam Cave'}], bookingType:'Private • Minimum 2 people • Price unit confirmation needed' },
-  { id:'salam-maalum-cuza-caves', badge:'Package', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/salamcave1.jpeg', price:120, priceLabel:'per person', title:'Salam Cave + Maalum Cave + Cuza Cave', description:'Explore three distinctive Zanzibar caves and natural swimming settings on a single full-day trip.', location:'Salam Cave • Maalum Cave • Cuza Cave', features:[{icon:<Waves size={18}/>,label:'Salam'},{icon:<Waves size={18}/>,label:'Maalum'},{icon:<Waves size={18}/>,label:'Cuza'}], bookingType:'Minimum 2 people • Type confirmation needed' },
-  { id:'fukuchani-spice-stone-town', badge:'Private', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/fukuchani-cave.1.jpeg', price:100, priceLabel:'price confirmation', title:'Fukuchani Cave + Spice Farm + Stone Town', description:'A private combination of Fukuchani Cave, Zanzibar spice culture and historic Stone Town.', location:'Fukuchani • Spice Farm • Stone Town', features:[{icon:<Waves size={18}/>,label:'Fukuchani'},{icon:<Store size={18}/>,label:'Spice Farm'},{icon:<Landmark size={18}/>,label:'Stone Town'}], bookingType:'Private • Minimum 2 people • Price unit confirmation needed' },
-  { id:'stone-town-prison-island', badge:'Private', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/town1.jpeg', price:110, priceLabel:'per person', title:'Stone Town + Prison Island', description:'A private heritage and island excursion covering Stone Town and Prison Island.', location:'Stone Town • Prison Island', features:[{icon:<Landmark size={18}/>,label:'Stone Town'},{icon:<Camera size={18}/>,label:'Prison Island'}], bookingType:'Private • Minimum 2 people' },
-  { id:'nakupenda-stone-town', badge:'Full-Day Package', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/nakupenda1.jpg', price:110, priceLabel:'price confirmation', title:'Nakupenda Sandbank + Stone Town', description:'Enjoy a sandbank escape together with a cultural visit to Stone Town.', location:'Nakupenda • Stone Town', features:[{icon:<Waves size={18}/>,label:'Nakupenda'},{icon:<Landmark size={18}/>,label:'Stone Town'}], bookingType:'Booking condition confirmation needed' },
-  { id:'prison-island-nakupenda', badge:'Full-Day Package', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/prison1.jpeg', price:115, priceLabel:'price confirmation', title:'Prison Island + Nakupenda Sandbank', description:'Combine Prison Island and the peaceful Nakupenda Sandbank in one island adventure.', location:'Prison Island • Nakupenda', features:[{icon:<Camera size={18}/>,label:'Prison Island'},{icon:<Waves size={18}/>,label:'Nakupenda'}], bookingType:'Booking condition confirmation needed' },
-  { id:'spice-stone-town', badge:'Full-Day Package', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/spice1.jpeg', price:100, priceLabel:'price confirmation', title:'Spice Tour + Stone Town', description:'Experience Zanzibar spices and heritage in a full-day cultural journey.', location:'Spice Farm • Stone Town', features:[{icon:<Store size={18}/>,label:'Spice Tour'},{icon:<Landmark size={18}/>,label:'Stone Town'}], bookingType:'Booking condition confirmation needed' },
-  { id:'spice-nakupenda', badge:'Full-Day Package', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/nakupenda1.jpg', price:100, priceLabel:'price confirmation', title:'Spice Tour + Nakupenda Sandbank', description:'Combine Zanzibar spice culture with a relaxing Nakupenda Sandbank visit.', location:'Spice Farm • Nakupenda', features:[{icon:<Store size={18}/>,label:'Spice Tour'},{icon:<Waves size={18}/>,label:'Nakupenda'}], bookingType:'Booking condition confirmation needed' },
-  { id:'jozani-spice-farm', badge:'Full-Day Package', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/jozani1.jpeg', price:100, priceLabel:'price confirmation', title:'Jozani Forest + Spice Tour', description:'Discover forest wildlife and Zanzibar spice traditions in one day.', location:'Jozani • Spice Farm', features:[{icon:<TreePalm size={18}/>,label:'Jozani'},{icon:<Store size={18}/>,label:'Spice Tour'}], bookingType:'Booking condition confirmation needed' },
-  { id:'jozani-stone-town', badge:'Full-Day Package', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/jozani1.jpeg', price:100, priceLabel:'price confirmation', title:'Jozani Forest + Stone Town', description:'A nature and cultural full-day trip pairing Jozani Forest with Stone Town.', location:'Jozani • Stone Town', features:[{icon:<TreePalm size={18}/>,label:'Jozani'},{icon:<Landmark size={18}/>,label:'Stone Town'}], bookingType:'Booking condition confirmation needed' },
-  { id:'deep-sea-fishing-dolphins', badge:'Full-Day Package', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/deep-sea-fishing1.jpg', price:300, priceLabel:'price confirmation', title:'Deep Sea Fishing + Dolphins + Snorkeling', description:'A full-day ocean package combining deep sea fishing, dolphins and snorkeling.', location:'Zanzibar Ocean', features:[{icon:<Ship size={18}/>,label:'Fishing'},{icon:<Waves size={18}/>,label:'Dolphins'},{icon:<Waves size={18}/>,label:'Snorkeling'}], bookingType:'Price unit and booking condition confirmation needed' },
-  { id:'quad-jetski-kayak-drone', badge:'Adventure', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/quad-biking.1.jpeg', price:200, priceLabel:'for 2 people', title:'Quad Biking + Jet Ski Riding + Glass Kayak with Drone', description:'An adventurous full-day package for two people with quad biking, Jet Ski and Glass Kayak with drone.', location:'Zanzibar Adventure', features:[{icon:<Camera size={18}/>,label:'Quad Biking'},{icon:<Ship size={18}/>,label:'Jet Ski'},{icon:<Waves size={18}/>,label:'Glass Kayak'}], bookingType:'For 2 people' },
-  { id:'mnemba-full-day-snorkeling', badge:'Full-Day Package', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/mnemba1.jpeg', price:60, priceLabel:'price confirmation', title:'Full-Day Snorkeling Trip to Mnemba Island + Lunch', description:'Spend the day snorkeling at Mnemba Island with lunch included in the combined package.', location:'Mnemba Island', features:[{icon:<Waves size={18}/>,label:'Mnemba'},{icon:<Store size={18}/>,label:'Lunch'}], bookingType:'Price unit and booking condition confirmation needed' }
+  { id:'dolphins-snorkeling-starfish', badge:'Sharing', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/dolphins1.jpeg', price:45, priceLabel:'per person', title:'Dolphins Tour + Snorkeling + Starfish Watching', description:'Share a day on the water looking for dolphins, snorkeling and watching for starfish in shallow coastal areas. The route and sea conditions are confirmed for your travel date.', location:'Zanzibar Ocean', features:[{icon:<Waves size={18}/>,label:'Dolphins'},{icon:<Waves size={18}/>,label:'Snorkeling'},{icon:<Camera size={18}/>,label:'Starfish'}], bookingType:'Sharing' },
+  { id:'stone-town-prison-nakupenda', badge:'Private & Sharing', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/town1.jpeg', price:85, priceLabel:'sharing / person', privatePrice:120, privateLabel:'private', title:'Stone Town + Prison Island + Nakupenda Sandbank', description:'Walk through Stone Town, visit Prison Island’s giant tortoises and unwind at Nakupenda Sandbank. Choose a shared departure or ask for the private option.', location:'Stone Town • Prison Island • Nakupenda', features:[{icon:<Landmark size={18}/>,label:'Stone Town'},{icon:<TreePalm size={18}/>,label:'Prison Island'},{icon:<Waves size={18}/>,label:'Nakupenda'}], bookingType:'Sharing $85/person • Private $120 • Minimum 2 people' },
+  { id:'jozani-stone-town-prison', badge:'Private', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/jozani1.jpeg', price:145, priceLabel:'per person', title:'Jozani Forest + Stone Town + Prison Island', description:'Explore Jozani Forest and look out for red colobus monkeys, then discover historic Stone Town and Prison Island. A private combination for at least two guests.', location:'Jozani • Stone Town • Prison Island', features:[{icon:<TreePalm size={18}/>,label:'Jozani'},{icon:<Landmark size={18}/>,label:'Stone Town'},{icon:<Camera size={18}/>,label:'Prison Island'}], bookingType:'Private • Minimum 2 people' },
+  { id:'spice-jozani-salam-cave', badge:'Private', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/spice1.jpeg', price:120, priceLabel:'per person', title:'Spice Farm + Jozani Forest + Salam Cave', description:'Discover Zanzibar’s spice traditions, explore Jozani Forest and finish with a natural swimming stop at Salam Cave. A private package for at least two guests.', location:'Spice Farm • Jozani • Salam Cave', features:[{icon:<Store size={18}/>,label:'Spice Farm'},{icon:<TreePalm size={18}/>,label:'Jozani'},{icon:<Waves size={18}/>,label:'Salam Cave'}], bookingType:'Private • Minimum 2 people' },
+  { id:'stone-town-prison-spice', badge:'Private', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/prison1.jpeg', price:120, priceLabel:'price confirmation', title:'Stone Town + Prison Island + Spice Farm', description:'Pair a Stone Town heritage walk with Prison Island and a visit to a Zanzibar spice farm. Confirm the price unit and package inclusions before booking.', location:'Stone Town • Prison Island • Spice Farm', features:[{icon:<Landmark size={18}/>,label:'Stone Town'},{icon:<Camera size={18}/>,label:'Prison Island'},{icon:<Store size={18}/>,label:'Spice Farm'}], bookingType:'Private • Minimum 2 people • Price unit confirmation needed' },
+  { id:'jozani-rock-salam-cave', badge:'Private', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/jozani1.jpeg', price:120, priceLabel:'price confirmation', title:'Jozani Forest + The Rock Restaurant + Salam Cave', description:'Visit Jozani Forest, take in the ocean setting around The Rock Restaurant and stop at Salam Cave. Confirm restaurant arrangements and package inclusions in advance.', location:'Jozani • Rock Restaurant • Salam Cave', features:[{icon:<TreePalm size={18}/>,label:'Jozani'},{icon:<Sun size={18}/>,label:'Rock'},{icon:<Waves size={18}/>,label:'Salam Cave'}], bookingType:'Private • Minimum 2 people • Price unit confirmation needed' },
+  { id:'salam-maalum-cuza-caves', badge:'Package', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/salamcave1.jpeg', price:120, priceLabel:'per person', title:'Salam Cave + Maalum Cave + Cuza Cave', description:'Spend the day visiting Salam, Maalum and Cuza caves. This nature-focused package is for at least two guests; confirm the booking type and water conditions.', location:'Salam Cave • Maalum Cave • Cuza Cave', features:[{icon:<Waves size={18}/>,label:'Salam'},{icon:<Waves size={18}/>,label:'Maalum'},{icon:<Waves size={18}/>,label:'Cuza'}], bookingType:'Minimum 2 people • Type confirmation needed' },
+  { id:'fukuchani-spice-stone-town', badge:'Private', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/fukuchani-cave.1.jpeg', price:100, priceLabel:'price confirmation', title:'Fukuchani Cave + Spice Farm + Stone Town', description:'Explore Fukuchani Cave, learn about Zanzibar’s spice-growing traditions and walk through historic Stone Town. Confirm the price unit and inclusions before booking.', location:'Fukuchani • Spice Farm • Stone Town', features:[{icon:<Waves size={18}/>,label:'Fukuchani'},{icon:<Store size={18}/>,label:'Spice Farm'},{icon:<Landmark size={18}/>,label:'Stone Town'}], bookingType:'Private • Minimum 2 people • Price unit confirmation needed' },
+  { id:'stone-town-prison-island', badge:'Private', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/town1.jpeg', price:110, priceLabel:'per person', title:'Stone Town + Prison Island', description:'Explore Stone Town’s historic lanes and continue by boat to Prison Island, known for its giant tortoises. A private trip for at least two guests.', location:'Stone Town • Prison Island', features:[{icon:<Landmark size={18}/>,label:'Stone Town'},{icon:<Camera size={18}/>,label:'Prison Island'}], bookingType:'Private • Minimum 2 people' },
+  { id:'nakupenda-stone-town', badge:'Full-Day Package', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/nakupenda1.jpg', price:110, priceLabel:'price confirmation', title:'Nakupenda Sandbank + Stone Town', description:'Spend time on Nakupenda Sandbank before exploring Stone Town’s markets, architecture and heritage. Confirm the booking arrangement and inclusions for your date.', location:'Nakupenda • Stone Town', features:[{icon:<Waves size={18}/>,label:'Nakupenda'},{icon:<Landmark size={18}/>,label:'Stone Town'}], bookingType:'Booking condition confirmation needed' },
+  { id:'prison-island-nakupenda', badge:'Full-Day Package', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/prison1.jpeg', price:115, priceLabel:'price confirmation', title:'Prison Island + Nakupenda Sandbank', description:'Visit Prison Island and see its giant tortoises, then enjoy time at Nakupenda Sandbank. Confirm the day’s schedule, boat arrangements and inclusions in advance.', location:'Prison Island • Nakupenda', features:[{icon:<Camera size={18}/>,label:'Prison Island'},{icon:<Waves size={18}/>,label:'Nakupenda'}], bookingType:'Booking condition confirmation needed' },
+  { id:'spice-stone-town', badge:'Full-Day Package', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/spice1.jpeg', price:100, priceLabel:'price confirmation', title:'Spice Tour + Stone Town', description:'Learn about Zanzibar’s spice traditions on a farm visit, then explore Stone Town’s historic streets and landmarks. Confirm the schedule and inclusions when booking.', location:'Spice Farm • Stone Town', features:[{icon:<Store size={18}/>,label:'Spice Tour'},{icon:<Landmark size={18}/>,label:'Stone Town'}], bookingType:'Booking condition confirmation needed' },
+  { id:'spice-nakupenda', badge:'Full-Day Package', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/nakupenda1.jpg', price:100, priceLabel:'price confirmation', title:'Spice Tour + Nakupenda Sandbank', description:'Discover Zanzibar’s spice heritage and enjoy time beside the water at Nakupenda Sandbank. Confirm the day’s arrangements and inclusions before choosing a date.', location:'Spice Farm • Nakupenda', features:[{icon:<Store size={18}/>,label:'Spice Tour'},{icon:<Waves size={18}/>,label:'Nakupenda'}], bookingType:'Booking condition confirmation needed' },
+  { id:'jozani-spice-farm', badge:'Full-Day Package', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/jozani1.jpeg', price:100, priceLabel:'price confirmation', title:'Jozani Forest + Spice Tour', description:'Look for red colobus monkeys in Jozani Forest and learn about the spices that shaped Zanzibar’s food and trade. Confirm the itinerary for your chosen date.', location:'Jozani • Spice Farm', features:[{icon:<TreePalm size={18}/>,label:'Jozani'},{icon:<Store size={18}/>,label:'Spice Tour'}], bookingType:'Booking condition confirmation needed' },
+  { id:'jozani-stone-town', badge:'Full-Day Package', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/jozani1.jpeg', price:100, priceLabel:'price confirmation', title:'Jozani Forest + Stone Town', description:'Pair a walk through Jozani Forest with time among Stone Town’s historic lanes. A day of wildlife and culture; confirm the schedule and inclusions before booking.', location:'Jozani • Stone Town', features:[{icon:<TreePalm size={18}/>,label:'Jozani'},{icon:<Landmark size={18}/>,label:'Stone Town'}], bookingType:'Booking condition confirmation needed' },
+  { id:'deep-sea-fishing-dolphins', badge:'Full-Day Package', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/deep-sea-fishing1.jpg', price:300, priceLabel:'price confirmation', title:'Deep Sea Fishing + Dolphins + Snorkeling', description:'Spend a day offshore combining deep-sea fishing, dolphin watching and snorkeling. Confirm boat capacity, price unit, route and sea conditions with the owner.', location:'Zanzibar Ocean', features:[{icon:<Ship size={18}/>,label:'Fishing'},{icon:<Waves size={18}/>,label:'Dolphins'},{icon:<Waves size={18}/>,label:'Snorkeling'}], bookingType:'Price unit and booking condition confirmation needed' },
+  { id:'quad-jetski-kayak-drone', badge:'Adventure', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/quad-biking.1.jpeg', price:200, priceLabel:'for 2 people', title:'Quad Biking + Jet Ski Riding + Glass Kayak with Drone', description:'Combine quad biking, a Jet Ski ride and a glass kayak experience with drone coverage. Listed for two people; confirm locations, timings and drone inclusions.', location:'Zanzibar Adventure', features:[{icon:<Camera size={18}/>,label:'Quad Biking'},{icon:<Ship size={18}/>,label:'Jet Ski'},{icon:<Waves size={18}/>,label:'Glass Kayak'}], bookingType:'For 2 people' },
+  { id:'mnemba-full-day-snorkeling', badge:'Full-Day Package', badgeColor:'bg-[#087443]', badgeTextColor:'text-white', duration:'', image:'/SingleTour/mnemba1.jpeg', price:60, priceLabel:'price confirmation', title:'Full-Day Snorkeling Trip to Mnemba Island + Lunch', description:'Explore the waters around Mnemba by snorkel, with lunch listed in the package. Confirm the route, price unit and meal details before booking.', location:'Mnemba Island', features:[{icon:<Waves size={18}/>,label:'Mnemba'},{icon:<Store size={18}/>,label:'Lunch'}], bookingType:'Price unit and booking condition confirmation needed' }
 ];
 
 // ==========================================
 // 2. COMPONENT KUU
 // ==========================================
-const FullDayTrips = () => {
+const FullDayTrips = ({ showAll = true }) => {
+  const location = useLocation();
   return (
+    <>
+    {showAll && (
+      <section className="mobile-hero relative h-[460px] w-full overflow-hidden bg-[#10243A] md:h-[560px]">
+        <img
+          src={heroImages.zanzibarTour}
+          alt="Zanzibar coast and island scenery"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#10243A]/85 via-[#10243A]/45 to-[#10243A]/10" />
+        <div className="relative z-10 mx-auto flex h-full max-w-[1440px] items-center px-6 md:px-12">
+          <div className="max-w-2xl text-white">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#F5B91B]/50 bg-black/20 px-4 py-2 text-xs font-bold tracking-[3px] text-[#F5B91B] backdrop-blur-md">
+              <TreePalm size={16} /> FULL-DAY ISLAND EXPERIENCES
+            </div>
+            <h1 className="mb-5 text-4xl font-bold leading-tight md:text-6xl" style={{ fontFamily: "'Playfair Display', serif" }}>
+              Discover More of Zanzibar in a Day
+            </h1>
+            <p className="mb-8 max-w-xl text-base leading-7 text-white/90 md:text-xl">
+              From Stone Town and Jozani Forest to sandbanks, caves and ocean adventures, find a day trip that fits your stay.
+            </p>
+            <a href="#full-day-package-list" className="inline-flex items-center gap-2 rounded-full bg-[#F5B91B] px-7 py-3.5 font-bold text-[#10243A] shadow-xl transition hover:-translate-y-1 hover:bg-white">
+              Explore Day Trips <ArrowRight size={18} />
+            </a>
+          </div>
+        </div>
+      </section>
+    )}
     <section className="relative w-full bg-[#fdfbf7] py-20 font-sans overflow-hidden">
       
       {/* Mapambo ya Majani (Palm Shadows) - Nyuma */}
@@ -43,7 +72,7 @@ const FullDayTrips = () => {
       <div className="absolute bottom-0 left-0 w-64 h-64 opacity-20 pointer-events-none -translate-x-1/4 translate-y-1/4" style={{ backgroundImage: `url('https://www.transparentpng.com/thumb/palm-tree/palm-tree-transparent-image-2.png')`, backgroundSize: 'contain', backgroundRepeat: 'no-repeat' }}></div>
       <div className="absolute bottom-0 right-0 w-64 h-64 opacity-20 pointer-events-none translate-x-1/4 translate-y-1/4 rotate-45" style={{ backgroundImage: `url('https://www.transparentpng.com/thumb/palm-tree/palm-tree-transparent-image-2.png')`, backgroundSize: 'contain', backgroundRepeat: 'no-repeat' }}></div>
 
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 relative z-10">
+      <div id="full-day-package-list" className="max-w-[1440px] mx-auto px-6 md:px-12 relative z-10">
         
         {/* ================= HEADER ================= */}
         <div className="text-center mb-16">
@@ -70,7 +99,7 @@ const FullDayTrips = () => {
 
         {/* ================= GRID YA KADI ================= */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-          {fullDayTripsData.map((trip) => (
+          {fullDayTripsData.slice(0, showAll ? fullDayTripsData.length : 6).map((trip) => (
             <div 
               key={trip.id} 
               className="home-pop-card group bg-white rounded-2xl overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.06)] hover:shadow-[0_20px_50px_rgba(8,116,67,0.15)] transition-all duration-300 border border-gray-100 flex flex-col hover:-translate-y-2"
@@ -122,7 +151,7 @@ const FullDayTrips = () => {
                   {trip.title}
                 </h3>
                 
-                <p className="text-gray-600 text-sm mb-4 line-clamp-2">
+                <p className="text-gray-600 text-sm mb-4 line-clamp-3">
                   {trip.description}
                 </p>
 
@@ -152,6 +181,7 @@ const FullDayTrips = () => {
 
                   <Link 
                     to={`/full-day-trip/${trip.id}`} 
+                    state={{ from: location.pathname }}
                     className="flex items-center gap-2 bg-[#087443] text-white text-sm font-bold px-5 py-2.5 rounded-full hover:bg-green-800 transition-colors group/btn shadow-md"
                   >
                     View Details
@@ -165,7 +195,7 @@ const FullDayTrips = () => {
         </div>
 
         {/* ================= VIEW ALL BUTTON ================= */}
-        <div className="text-center">
+        {!showAll && <div className="text-center">
           <Link 
             to="/full-package"
             className="inline-flex items-center gap-2 bg-[#087443] text-white font-bold px-8 py-4 rounded-full hover:bg-green-800 transition-all duration-300 shadow-lg shadow-green-900/20"
@@ -173,10 +203,73 @@ const FullDayTrips = () => {
             View All Full-Day Trips
             <ArrowRight size={18} />
           </Link>
-        </div>
+        </div>}
 
       </div>
+
+      {showAll && (
+        <section className="relative z-10 mx-auto mt-20 max-w-[1440px] px-6 md:px-12">
+          <div className="mb-10 text-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#F5B91B]/50 bg-white px-4 py-2 text-xs font-bold tracking-[3px] text-[#087443] shadow-sm">
+              <TreePalm size={15} /> A GLIMPSE OF ZANZIBAR
+            </span>
+            <h2 className="mt-5 text-3xl font-bold text-[#10243A] md:text-4xl" style={{ fontFamily: "'Playfair Display', serif" }}>
+              Find Your Kind of Island Day
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-gray-600">
+              Choose between time on the water, a taste of island history, or a closer look at Zanzibar’s natural side.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+            {[
+              {
+                title: 'Ocean & Sandbanks',
+                description: 'A sandbank escape on Zanzibar’s clear-water coast, with time to enjoy the island scenery.',
+                image: '/SingleTour/nakupenda1.jpg',
+                tripId: 'stone-town-prison-nakupenda'
+              },
+              {
+                title: 'Stone Town & Heritage',
+                description: 'Historic streets, island visits and Zanzibar’s layered past.',
+                image: '/SingleTour/town1.jpeg',
+                tripId: 'stone-town-prison-island'
+              },
+              {
+                title: 'Forest & Caves',
+                description: 'Green forest trails and natural cave settings.',
+                image: '/SingleTour/jozani1.jpeg',
+                tripId: 'spice-jozani-salam-cave'
+              }
+            ].map((experience) => (
+              <Link
+                key={experience.title}
+                to={`/full-day-trip/${experience.tripId}`}
+                state={{ from: location.pathname }}
+                className="group relative h-64 overflow-hidden rounded-2xl shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl md:h-72"
+              >
+                <img
+                  src={experience.image}
+                  alt={experience.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#10243A]/95 via-[#10243A]/25 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+                  <h3 className="text-xl font-bold md:text-2xl" style={{ fontFamily: "'Playfair Display', serif" }}>{experience.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-white/85">{experience.description}</p>
+                  <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#F5B91B]">
+                    Explore this experience <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
     </section>
+    </>
   );
 };
 
