@@ -56,6 +56,7 @@ const destinationDescriptions = {
   Dolphins: 'Look for dolphins in Zanzibar’s coastal waters and enjoy the ocean scenery along the way. Sightings are not guaranteed.',
   'Jet Ski Riding': 'Ride a Jet Ski along Zanzibar’s coast. The activity location, safety briefing and conditions are confirmed locally.',
   'Glass Kayak with Drone': 'Paddle in a transparent kayak and enjoy a different view of the water. Confirm what drone coverage is included before booking.',
+  'Quad Biking': 'Try a quad-bike outing across Zanzibar. Confirm the route, safety briefing and riding requirements with the provider before departure.',
   'Mnemba Island Snorkeling': 'Explore the waters around Mnemba by snorkel and enjoy the reef scenery. The final route depends on local conditions.',
   Lunch: 'Lunch is listed as part of this package. Confirm the menu and any dietary requirements when arranging your trip.'
 };

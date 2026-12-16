@@ -218,3 +218,14 @@ button {
   .guest-review-card, .guest-review-quote { transition: none; }
   .mobile-hero-content, .mobile-hero-home .mobile-home-image { animation: none; }
 }
+
+/* Descriptive copy on light surfaces; keep labels and metadata unchanged. */
+p.text-gray-600,
+p[class~="text-[#557078]"],
+p[class~="text-[#42616A]"],
+p.about-highlight-detail,
+p.about-purpose-copy,
+p.about-why-copy,
+.why-choose-card p {
+  color: #374151;
+}

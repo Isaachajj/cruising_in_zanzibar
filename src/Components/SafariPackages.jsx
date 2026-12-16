@@ -1,5 +1,5 @@
 // src/pages/SafariPackages.jsx
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import BookingReceipt from './BookingReceipt';
 import { createBookingReference, formatBookingReceiptMessage } from './bookingReceiptUtils';
@@ -10,114 +10,65 @@ import {
   Search, MapPin, Star, Users, CheckCircle2,
   PawPrint, ShieldCheck, Headset, Gem,
   Mail, ArrowRight, CalendarDays, Calendar, User, Phone, Hotel,
-  ChevronRight, Camera, UserCheck, Compass
+  ChevronRight, ChevronLeft, Camera, UserCheck, Compass, X
 } from 'lucide-react';
 
 // ==========================================
 // 1. DATA YA SAFARI PACKAGES
 // ==========================================
 const safariCategories = [
-  { id: 'serengeti', name: 'Serengeti Safaris', img: 'https://images.unsplash.com/photo-1546182990-dffeafbe841d?q=80&w=200&auto=format&fit=crop' },
-  { id: 'ngorongoro', name: 'Ngorongoro Crater', img: 'https://images.unsplash.com/photo-1519066629447-267fffa62d4b?q=80&w=200&auto=format&fit=crop' },
-  { id: 'tarangire', name: 'Tarangire Safari', img: 'https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=200&auto=format&fit=crop' },
-  { id: 'manyara', name: 'Lake Manyara Safari', img: 'https://images.unsplash.com/photo-1534567153574-2b12153a87f0?q=80&w=200&auto=format&fit=crop' },
-  { id: 'selous', name: 'Selous Game Reserve', img: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=200&auto=format&fit=crop' },
-  { id: 'custom', name: 'Custom Safaris', img: 'https://images.unsplash.com/photo-1521651201144-634f700b36ef?q=80&w=200&auto=format&fit=crop' },
+  { id: '1', name: 'Tarangire National Park Day Trip', img: '/Tanzania/Tarangire National Park 1.jpeg' },
+  { id: '2', name: 'Ngorongoro Crater Day Trip', img: '/Tanzania/Ngorongoro Crater 1.jpeg' },
+  { id: '3', name: 'Serval Wildlife & Materuni Waterfalls', img: '/Tanzania/Serval Wildlife & Materuni Waterfalls 1.jpeg' },
+  { id: '4', name: 'Tarangire & Ngorongoro Crater Safari', img: '/Tanzania/Tarangire National Park 2.jpeg' },
+  { id: '5', name: 'Ngorongoro Crater & Serengeti Safari', img: '/Tanzania/Ngorongoro Crater 2.webp' },
+  { id: '6', name: 'Tarangire, Ngorongoro & Serengeti Safari', img: '/Tanzania/Tanzania Northern Circuit Grand Safari 1.webp' },
+  { id: '7', name: 'Tanzania Northern Circuit Grand Safari', img: '/Tanzania/Tanzania Northern Circuit Grand Safari 2.jpeg' },
 ];
 
 const safariData = {
-  'serengeti': {
-    id: 'serengeti',
-    title: 'Serengeti Classic Migration Safari',
-    location: 'Tanzania',
-    rating: 5.0,
-    reviews: 124,
-    price: 1450,
-    duration: '5 Days / 4 Nights',
-    group: '4x4 Safari Jeep',
-    park: 'Serengeti National Park',
-    description: 'Witness the world-famous Great Migration in the Serengeti! Millions of wildebeest and zebras crossing the endless plains, followed by Africa\'s top predators. This 5-day safari takes you to the heart of the action with luxury tented camp accommodation.',
-    highlights: [
-      'Great Migration viewing', 'Stunning landscapes',
-      'Big Five sightings', 'Professional safari guide',
-      'Luxury tented camp', 'Unforgettable experience'
-    ],
-    images: [
-      'https://images.unsplash.com/photo-1546182990-dffeafbe841d?q=80&w=1000&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=600&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1534567153574-2b12153a87f0?q=80&w=600&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1521651201144-634f700b36ef?q=80&w=600&auto=format&fit=crop'
-    ]
-  },
   '1': {
-    id: '1', title: 'Serengeti Classic Migration Safari', location: 'Serengeti, Tanzania', rating: 5.0, reviews: 378,
-    price: 1450, duration: '4 Days / 3 Nights', group: '4x4 Safari Jeep', park: 'Serengeti National Park',
-    description: 'Witness the Great Migration in the Serengeti with millions of wildebeest, zebra and luxury tented camps.',
-    highlights: ['Great Migration viewing', 'Big Five sightings', 'Luxury tented camp', 'Professional safari guide'],
-    images: ['https://images.unsplash.com/photo-1546182990-dffeafbe841d?q=80&w=1000&auto=format&fit=crop','https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=1000&auto=format&fit=crop','https://images.unsplash.com/photo-1534567153574-2b12153a87f0?q=80&w=1000&auto=format&fit=crop']
+    id: '1', title: 'Tarangire National Park Day Trip', departure: 'Zanzibar', location: 'Zanzibar', price: 960, duration: 'Day Trip', type: 'Safari from Zanzibar', park: 'Tarangire National Park',
+    description: 'Discover Tarangire National Park on a wildlife safari from Zanzibar. Experience its famous elephant herds, ancient baobab trees, and diverse African wildlife.',
+    highlights: ['Tarangire National Park', 'Elephant herds and baobab trees', 'Flight from Zanzibar'],
+    pricingNote: 'Prices depend on the travel period.',
+    images: ['/Tanzania/Tarangire National Park 1.jpeg', '/Tanzania/Tarangire National Park 2.jpeg', '/Tanzania/Tarangire National Park 3.jpeg']
   },
   '2': {
-    id: '2', title: 'Ultimate Tanzania Grand Safari', location: 'Northern Tanzania', rating: 5.0, reviews: 198,
-    price: 3850, duration: '9 Days / 8 Nights', group: '4x4 Safari Jeep', park: 'Five National Parks',
-    description: 'Explore Tarangire, Serengeti, Ngorongoro and Lake Natron on this ultimate Tanzania adventure.',
-    highlights: ['Five national parks', 'Great Migration', 'Lake Natron', 'Luxury lodges'],
-    images: ['https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=1000&auto=format&fit=crop','https://images.unsplash.com/photo-1521651201144-634f700b36ef?q=80&w=1000&auto=format&fit=crop','https://images.unsplash.com/photo-1546182990-dffeafbe841d?q=80&w=1000&auto=format&fit=crop']
+    id: '2', title: 'Ngorongoro Crater Day Trip', departure: 'Arusha', location: 'Arusha', price: 1000, duration: 'Day Trip', type: 'Day Trip', park: 'Ngorongoro Crater',
+    description: 'Explore the spectacular Ngorongoro Crater, one of Africa’s most remarkable wildlife destinations, with opportunities to encounter diverse wildlife.',
+    highlights: ['Ngorongoro Crater', 'Big Five wildlife viewing', 'Crater landscapes'],
+    images: ['/Tanzania/Ngorongoro Crater 1.jpeg', '/Tanzania/Ngorongoro Crater 2.webp', '/Tanzania/Ngorongoro Crater 3.jpg']
   },
   '3': {
-    id: '3', title: 'Serengeti & Ngorongoro Crater Safari', location: 'Northern Tanzania', rating: 4.9, reviews: 312,
-    price: 1350, duration: '4 Days / 3 Nights', group: '4x4 Safari Jeep', park: 'Serengeti & Ngorongoro',
-    description: 'Visit the iconic Serengeti plains and descend into the Ngorongoro Crater to experience the Big Five.',
-    highlights: ['Serengeti National Park', 'Ngorongoro Crater descent', 'Big Five sightings', 'Private guide'],
-    images: ['https://images.unsplash.com/photo-1534567153574-2b12153a87f0?q=80&w=1000&auto=format&fit=crop','https://images.unsplash.com/photo-1519066629447-267fffa62d4b?q=80&w=1000&auto=format&fit=crop','https://images.unsplash.com/photo-1546182990-dffeafbe841d?q=80&w=1000&auto=format&fit=crop']
+    id: '3', title: 'Serval Wildlife & Materuni Waterfalls', departure: 'Zanzibar', location: 'Zanzibar', price: 850, duration: '2 Days / 1 Night', type: 'Safari from Zanzibar', park: 'Serval Wildlife & Materuni Waterfalls',
+    description: 'Experience Tanzania’s wildlife and natural beauty with a visit to Serval Wildlife and the beautiful Materuni Waterfalls.',
+    highlights: ['Serval Wildlife experience', 'Materuni Waterfalls', 'Two-day adventure'],
+    images: ['/Tanzania/Serval Wildlife & Materuni Waterfalls 1.jpeg', '/Tanzania/Serval Wildlife & Materuni Waterfalls 2.jpeg', '/Tanzania/Serval Wildlife & Materuni Waterfalls 3.jpeg']
   },
   '4': {
-    id: '4', title: 'Classic Tanzania Northern Circuit Safari', location: 'Northern Tanzania', rating: 4.9, reviews: 267,
-    price: 2250, duration: '6 Days / 5 Nights', group: '4x4 Safari Jeep', park: 'Northern Circuit',
-    description: 'Explore Tarangire, Manyara, Serengeti and Ngorongoro in one unforgettable northern circuit journey.',
-    highlights: ['Four iconic parks', 'Big Five', 'Great Migration', 'Comfortable lodges'],
-    images: ['https://images.unsplash.com/photo-1521651201144-634f700b36ef?q=80&w=1000&auto=format&fit=crop','https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=1000&auto=format&fit=crop','https://images.unsplash.com/photo-1534567153574-2b12153a87f0?q=80&w=1000&auto=format&fit=crop']
+    id: '4', title: 'Tarangire & Ngorongoro Crater Safari', departure: 'Zanzibar', location: 'Zanzibar', price: 1300, duration: '2 Days / 1 Night', type: 'Safari from Zanzibar', park: 'Tarangire National Park & Ngorongoro Crater',
+    description: 'Discover two iconic Tanzanian wildlife destinations, Tarangire National Park and the spectacular Ngorongoro Crater.',
+    highlights: ['Tarangire National Park', 'Ngorongoro Crater', 'Wildlife game drives'],
+    images: ['/Tanzania/Tarangire National Park 1.jpeg', '/Tanzania/Tarangire National Park 2.jpeg', '/Tanzania/Ngorongoro Crater 1.jpeg']
   },
   '5': {
-    id: '5', title: 'Ngorongoro Highlands & Crater Safari', location: 'Ngorongoro, Tanzania', rating: 4.9, reviews: 234,
-    price: 980, duration: '3 Days / 2 Nights', group: '4x4 Safari Jeep', park: 'Ngorongoro Highlands',
-    description: 'Enjoy a crater game drive, rim walk and authentic Maasai cultural experience in the Ngorongoro Highlands.',
-    highlights: ['Crater game drive', 'Crater rim walk', 'Maasai culture', 'Wildlife viewing'],
-    images: ['https://images.unsplash.com/photo-1519066629447-267fffa62d4b?q=80&w=1000&auto=format&fit=crop','https://images.unsplash.com/photo-1534567153574-2b12153a87f0?q=80&w=1000&auto=format&fit=crop','https://images.unsplash.com/photo-1521651201144-634f700b36ef?q=80&w=1000&auto=format&fit=crop']
+    id: '5', title: 'Ngorongoro Crater & Serengeti Safari', departure: 'Zanzibar', location: 'Zanzibar', price: 1600, duration: '3 Days / 1 Night', type: 'Sharing and Camping Safari', park: 'Ngorongoro Crater & Serengeti National Park',
+    description: 'Experience an exciting combination of Ngorongoro Crater and Serengeti National Park on a shared camping safari from Zanzibar.',
+    highlights: ['Ngorongoro Crater', 'Serengeti National Park', 'Sharing camping experience'],
+    images: ['/Tanzania/Ngorongoro Crater 1.jpeg', '/Tanzania/Ngorongoro Crater 2.webp', '/Tanzania/Serengeti National Park 1.jpeg']
   },
   '6': {
-    id: '6', title: 'Serengeti Deep Wilderness Safari', location: 'Remote Serengeti, Tanzania', rating: 5.0, reviews: 156,
-    price: 2650, duration: '6 Days / 5 Nights', group: '4x4 Safari Jeep', park: 'Remote Serengeti',
-    description: 'Immerse yourself in remote Serengeti areas with walking safaris and authentic bush camping.',
-    highlights: ['Remote Serengeti areas', 'Walking safari', 'Bush camping', 'Wildlife photography'],
-    images: ['https://images.unsplash.com/photo-1456926631375-92c8ce872def?q=80&w=1000&auto=format&fit=crop','https://images.unsplash.com/photo-1546182990-dffeafbe841d?q=80&w=1000&auto=format&fit=crop','https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=1000&auto=format&fit=crop']
+    id: '6', title: 'Tarangire, Ngorongoro & Serengeti Safari', departure: 'Zanzibar', location: 'Zanzibar', price: 2500, duration: '4 Days / 3 Nights', type: 'Private and Lodge Safari', park: 'Tarangire, Ngorongoro & Serengeti',
+    description: 'Enjoy a private four-day safari exploring Tarangire National Park, Ngorongoro Crater, and Serengeti National Park with lodge accommodation.',
+    highlights: ['Tarangire National Park', 'Ngorongoro Crater', 'Serengeti National Park', 'Private lodge safari'],
+    images: ['/Tanzania/Tarangire National Park 1.jpeg', '/Tanzania/Ngorongoro Crater 1.jpeg', '/Tanzania/Serengeti National Park 1.jpeg']
   },
   '7': {
-    id: '7', title: 'Tarangire Elephants & Baobabs Safari', location: 'Tarangire, Tanzania', rating: 4.9, reviews: 143,
-    price: 890, duration: '3 Days / 2 Nights', group: '4x4 Safari Jeep', park: 'Tarangire National Park',
-    description: 'Explore Tarangire’s baobab-dotted savannah and follow its large elephant herds on guided game drives.',
-    highlights: ['Massive elephant herds', 'Ancient baobab trees', 'Tarangire River game drives', 'Professional local guide'],
-    images: ['https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=1000&auto=format&fit=crop','https://images.unsplash.com/photo-1546182990-dffeafbe841d?q=80&w=1000&auto=format&fit=crop','https://images.unsplash.com/photo-1534567153574-2b12153a87f0?q=80&w=1000&auto=format&fit=crop']
-  },
-  '8': {
-    id: '8', title: 'Lake Manyara Wildlife Safari', location: 'Lake Manyara, Tanzania', rating: 4.8, reviews: 118,
-    price: 920, duration: '3 Days / 2 Nights', group: '4x4 Safari Jeep', park: 'Lake Manyara National Park',
-    description: 'Discover Lake Manyara’s forest and lakeshore, with chances to spot tree-climbing lions and flamingos.',
-    highlights: ['Tree-climbing lions', 'Flamingos and lake views', 'Rift Valley escarpment', 'Forest and savannah game drives'],
-    images: ['https://images.unsplash.com/photo-1534567153574-2b12153a87f0?q=80&w=1000&auto=format&fit=crop','https://images.unsplash.com/photo-1519066629447-267fffa62d4b?q=80&w=1000&auto=format&fit=crop','https://images.unsplash.com/photo-1546182990-dffeafbe841d?q=80&w=1000&auto=format&fit=crop']
-  },
-  '9': {
-    id: '9', title: 'Mikumi Short Safari from Zanzibar', location: 'Mikumi, Tanzania', rating: 4.9, reviews: 96,
-    price: 780, duration: '2 Days / 1 Night', group: 'Flight & 4x4 Safari Jeep', park: 'Mikumi National Park',
-    description: 'Take a quick flight from Zanzibar for game drives across Mikumi’s open plains and wildlife-rich waterholes.',
-    highlights: ['Return flights from Zanzibar', 'Mikumi game drives', 'Wildlife-rich Mkata Floodplain', 'Overnight safari lodge'],
-    images: ['https://images.unsplash.com/photo-1456926631375-92c8ce872def?q=80&w=1000&auto=format&fit=crop','https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=1000&auto=format&fit=crop','https://images.unsplash.com/photo-1546182990-dffeafbe841d?q=80&w=1000&auto=format&fit=crop']
-  },
-  '10': {
-    id: '10', title: 'Udzungwa Waterfalls & Forest Trek', location: 'Udzungwa Mountains, Tanzania', rating: 4.8, reviews: 74,
-    price: 1050, duration: '3 Days / 2 Nights', group: 'Guided Hiking Tour', park: 'Udzungwa Mountains National Park',
-    description: 'Hike through lush mountain forest to scenic waterfalls and look for Udzungwa’s endemic primates.',
-    highlights: ['Guided forest hiking', 'San je Waterfall', 'Endemic primates', 'Mountain forest scenery'],
-    images: ['https://images.unsplash.com/photo-1521651201144-634f700b36ef?q=80&w=1000&auto=format&fit=crop','https://images.unsplash.com/photo-1534567153574-2b12153a87f0?q=80&w=1000&auto=format&fit=crop','https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=1000&auto=format&fit=crop']
+    id: '7', title: 'Tanzania Northern Circuit Grand Safari', departure: 'Zanzibar', location: 'Zanzibar', price: 2800, duration: '5 Days / 4 Nights', type: 'Private and Lodge Safari', park: 'Tarangire, Lake Manyara, Ngorongoro & Serengeti',
+    description: 'Explore four of Tanzania’s famous destinations: Tarangire, Lake Manyara, Ngorongoro Crater, and Serengeti National Park.',
+    highlights: ['Tarangire National Park', 'Lake Manyara', 'Ngorongoro Crater', 'Serengeti National Park', 'Private lodge safari'],
+    images: ['/Tanzania/Tanzania Northern Circuit Grand Safari 1.webp', '/Tanzania/Tanzania Northern Circuit Grand Safari 2.jpeg', '/Tanzania/Tanzania Northern Circuit Grand Safari 3.jpeg']
   },
 };
 
@@ -129,10 +80,10 @@ const SAFARI_BOOKING_WHATSAPP = '255653924851';
 const SafariPackages = () => {
   const { language } = useLanguage();
   const { id } = useParams();
-  const [activeCategory, setActiveCategory] = useState(id || '1');
-  const tour = safariData[id || activeCategory] || safariData['1'];
+  const tour = safariData[id] || safariData['1'];
 
   const [searchTerm, setSearchTerm] = useState('');
+  const [activeGalleryIndex, setActiveGalleryIndex] = useState(null);
   const [bookingReference] = useState(() => createBookingReference());
   const [receiptOpen, setReceiptOpen] = useState(false);
   const [bookingData, setBookingData] = useState({
@@ -144,6 +95,22 @@ const SafariPackages = () => {
     pickup: '',
     specialRequests: ''
   });
+
+  useEffect(() => {
+    if (activeGalleryIndex === null) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleGalleryKeys = (event) => {
+      if (event.key === 'Escape') setActiveGalleryIndex(null);
+      if (event.key === 'ArrowRight') setActiveGalleryIndex((current) => (current + 1) % tour.images.length);
+      if (event.key === 'ArrowLeft') setActiveGalleryIndex((current) => (current - 1 + tour.images.length) % tour.images.length);
+    };
+    window.addEventListener('keydown', handleGalleryKeys);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleGalleryKeys);
+    };
+  }, [activeGalleryIndex, tour.images.length]);
 
   const handleBookingChange = (event) => {
     setBookingData((current) => ({ ...current, [event.target.name]: event.target.value }));
@@ -190,7 +157,7 @@ const SafariPackages = () => {
   };
 
   // Pata related tours (zote isipokuwa hii ya sasa)
-  const relatedTours = Object.values(safariData).filter(t => t.id !== (id || activeCategory)).slice(0, 3);
+  const relatedTours = Object.values(safariData).filter(t => t.id !== id).slice(0, 3);
 
   return (
     <div className="min-h-screen bg-[#fcfdfa] font-sans pb-24">
@@ -318,21 +285,21 @@ const SafariPackages = () => {
             </div>
             <div className="p-3 space-y-1">
               {safariCategories.map((cat) => (
-                <button
+                <Link
                   key={cat.id}
-                  onClick={() => setActiveCategory(cat.id)}
+                  to={`/safari/${cat.id}`}
                   className={`w-full flex items-center gap-3 p-2 rounded-xl transition-all duration-300 ${
-                    activeCategory === cat.id 
+                    id === cat.id
                       ? 'bg-[#087443]/10 border border-[#087443]/20' 
                       : 'hover:bg-gray-50 border border-transparent'
                   }`}
                 >
                   <img src={cat.img} alt={cat.name} loading="lazy" decoding="async" className="w-10 h-10 rounded-lg object-cover" />
-                  <span className={`text-sm font-semibold ${activeCategory === cat.id ? 'text-[#087443]' : 'text-gray-700'}`}>
+                  <span className={`text-sm font-semibold ${id === cat.id ? 'text-[#087443]' : 'text-gray-700'}`}>
                     {cat.name}
                   </span>
-                  {activeCategory === cat.id && <ChevronRight size={16} className="ml-auto text-[#087443]" />}
-                </button>
+                  {id === cat.id && <ChevronRight size={16} className="ml-auto text-[#087443]" />}
+                </Link>
               ))}
             </div>
           </div>
@@ -352,12 +319,12 @@ const SafariPackages = () => {
         </div>
 
         {/* MIDDLE: Tour Details (Cols 5) */}
-        <div className="lg:col-span-5 space-y-6 opacity-0 animate-slide-right" style={{ animationDelay: '400ms' }}>
+        <div className="lg:col-span-5 flex flex-col space-y-6 opacity-0 animate-slide-right" style={{ animationDelay: '400ms' }}>
           
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+          <div className="flex h-full w-full flex-col rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
             {/* Header */}
             <div className="flex items-center gap-2 text-sm text-gray-500 mb-2">
-              <MapPin size={16} className="text-[#F5B91B]" /> {tour.location}
+              <MapPin size={16} className="text-[#F5B91B]" /> Departure: {tour.departure}
             </div>
             <h2 className="text-2xl md:text-3xl font-bold text-[#10243A] mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>
               {tour.title}
@@ -365,7 +332,7 @@ const SafariPackages = () => {
             
             {/* Rating & Meta */}
             <div className="flex flex-wrap items-center gap-3 text-sm text-gray-600 mb-4">
-              <span className="flex items-center gap-1"><Star size={16} className="text-[#F5B91B]" fill="currentColor" /> {tour.rating} ({tour.reviews} reviews)</span>
+              <span className="flex items-center gap-1"><Compass size={16} className="text-[#F5B91B]" /> {tour.type}</span>
               <span className="flex items-center gap-1"><CalendarDays size={16} className="text-[#087443]" /> {tour.duration}</span>
               <span className="flex items-center gap-1"><MapPin size={16} className="text-[#087443]" /> {tour.park}</span>
             </div>
@@ -374,6 +341,10 @@ const SafariPackages = () => {
             <p className="text-gray-600 text-sm leading-relaxed mb-6">
               {tour.description}
             </p>
+
+            {tour.pricingNote && (
+              <p className="-mt-3 mb-6 text-xs font-medium text-gray-500">{tour.pricingNote}</p>
+            )}
 
             {/* Highlights */}
             <div className="mb-6">
@@ -392,14 +363,14 @@ const SafariPackages = () => {
             {/* Gallery Grid */}
             <div className="grid grid-cols-4 gap-2">
               {tour.images.map((img, idx) => (
-                <div key={idx} className={`relative rounded-lg overflow-hidden h-20 ${idx === 0 ? 'col-span-2 row-span-2 h-auto' : ''}`}>
-                  <img src={img} alt={`${tour.title} gallery photo ${idx + 1}`} loading="lazy" decoding="async" className="w-full h-full object-cover hover:scale-110 transition-transform duration-500 cursor-pointer" />
+                <button key={idx} type="button" onClick={() => setActiveGalleryIndex(idx)} aria-label={`Open ${tour.title} gallery photo ${idx + 1}`} className={`relative block overflow-hidden rounded-lg text-left h-20 ${idx === 0 ? 'col-span-2 row-span-2 h-auto' : ''}`}>
+                  <img src={img} alt={`${tour.title} gallery photo ${idx + 1}`} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 hover:scale-110" />
                   {idx === 0 && (
-                    <div className="absolute inset-0 bg-black/30 flex items-center justify-center hover:bg-black/50 transition-colors cursor-pointer">
+                    <span className="absolute inset-0 flex items-center justify-center bg-black/30 transition-colors hover:bg-black/50">
                       <span className="text-white text-xs font-bold flex items-center gap-1"><Camera size={14} /> View Gallery</span>
-                    </div>
+                    </span>
                   )}
-                </div>
+                </button>
               ))}
             </div>
           </div>
@@ -421,7 +392,7 @@ const SafariPackages = () => {
                 <span className="text-4xl font-bold text-[#10243A]">${tour.price.toLocaleString()}.00</span>
                 <span className="text-sm text-gray-500 font-medium"> / person</span>
                 <div className="flex items-center justify-center gap-1 text-xs text-gray-500 mt-1">
-                  <Star size={12} className="text-[#F5B91B]" fill="currentColor" /> {tour.rating} ({tour.reviews} reviews)
+                  <Compass size={12} className="text-[#087443]" /> {tour.type}
                 </div>
               </div>
 
@@ -432,16 +403,16 @@ const SafariPackages = () => {
                   <div><p className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">Duration</p><p className="text-xs font-bold text-gray-700">{tour.duration}</p></div>
                 </div>
                 <div className="flex items-center gap-2 rounded-xl border border-gray-100 bg-gray-50 p-3">
-                  <Star size={17} className="shrink-0 text-[#F5B91B]" fill="currentColor" />
-                  <div><p className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">Rating</p><p className="text-xs font-bold text-gray-700">{tour.rating}/5</p></div>
+                  <MapPin size={17} className="shrink-0 text-[#087443]" />
+                  <div><p className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">Departure</p><p className="text-xs font-bold text-gray-700">{tour.departure}</p></div>
                 </div>
                 <div className="flex items-center gap-2 rounded-xl border border-gray-100 bg-gray-50 p-3">
                   <Users size={17} className="shrink-0 text-[#087443]" />
-                  <div><p className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">Travel style</p><p className="text-xs font-bold text-gray-700">Private / Group</p></div>
+                  <div><p className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">Safari type</p><p className="text-xs font-bold text-gray-700">{tour.type}</p></div>
                 </div>
                 <div className="flex items-center gap-2 rounded-xl border border-gray-100 bg-gray-50 p-3">
                   <Hotel size={17} className="shrink-0 text-[#087443]" />
-                  <div><p className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">Accommodation</p><p className="text-xs font-bold text-gray-700">On request</p></div>
+                  <div><p className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">Accommodation</p><p className="text-xs font-bold text-gray-700">As per itinerary</p></div>
                 </div>
               </div>
 
@@ -529,17 +500,21 @@ const SafariPackages = () => {
       </div>
 
       {/* ================= 5. RELATED TOURS (MPYA) ================= */}
-      <div className="max-w-[1200px] mx-auto px-4 md:px-8 mt-20">
-        <div className="flex justify-between items-end mb-8 border-b border-gray-200 pb-4">
+      <div className="related-safari-section max-w-[1200px] mx-auto px-4 md:px-8 mt-20">
+        <style>{`
+          @media (hover: hover) {
+            .related-safari-section .related-all-packages { opacity: 0; visibility: hidden; transition: opacity .2s ease; }
+            .related-safari-section:hover .related-all-packages,
+            .related-safari-section .related-all-packages:focus-visible { opacity: 1; visibility: visible; }
+          }
+        `}</style>
+        <div className="mb-8 border-b border-gray-200 pb-4 text-center">
           <div>
             <span className="text-[#087443] text-xs font-bold tracking-widest uppercase">MORE SAFARI OPTIONS</span>
             <h2 className="text-3xl md:text-4xl font-bold text-[#10243A] mt-2" style={{ fontFamily: "'Playfair Display', serif" }}>
               Related Safaris
             </h2>
           </div>
-          <Link to="/packages" className="hidden md:flex items-center gap-2 text-sm font-bold text-[#087443] hover:text-[#F5B91B] transition-colors">
-            View All Packages <ArrowRight size={16} />
-          </Link>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -567,9 +542,7 @@ const SafariPackages = () => {
                   {item.title}
                 </h3>
                 <div className="flex items-center justify-between mt-4 pt-3 border-t border-gray-100">
-                  <div className="flex items-center gap-1 text-sm font-semibold text-gray-700">
-                    <Star size={14} className="text-[#F5B91B]" fill="currentColor" /> {item.rating} ({item.reviews})
-                  </div>
+                  <span className="text-xs text-gray-500">{item.type}</span>
                   <span className="text-[#087443] text-sm font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                     View Details <ArrowRight size={14} />
                   </span>
@@ -578,14 +551,31 @@ const SafariPackages = () => {
             </Link>
           ))}
         </div>
-        
-        {/* Mobile View All Button */}
-        <div className="mt-8 text-center md:hidden">
-          <Link to="/packages" className="inline-flex items-center gap-2 bg-[#087443] text-white font-bold px-8 py-3 rounded-full hover:bg-green-800 transition">
+
+        <div className="mt-8 text-center">
+          <Link to="/packages" className="related-all-packages inline-flex items-center gap-2 rounded-full bg-[#087443] px-6 py-3 font-bold text-white shadow-lg transition-colors hover:bg-green-800">
             View All Packages <ArrowRight size={18} />
           </Link>
         </div>
       </div>
+
+      {activeGalleryIndex !== null && (
+        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/90 p-4 sm:p-8" role="dialog" aria-modal="true" aria-label={`${tour.title} photo gallery`} onMouseDown={(event) => { if (event.target === event.currentTarget) setActiveGalleryIndex(null); }}>
+          <button type="button" onClick={() => setActiveGalleryIndex(null)} aria-label="Close gallery" className="absolute right-4 top-4 rounded-full bg-white/10 p-3 text-white transition hover:bg-white/20">
+            <X size={24} />
+          </button>
+          <button type="button" onClick={() => setActiveGalleryIndex((activeGalleryIndex - 1 + tour.images.length) % tour.images.length)} aria-label="Previous photo" className="absolute left-3 rounded-full bg-white/10 p-3 text-white transition hover:bg-white/20 sm:left-8">
+            <ChevronLeft size={28} />
+          </button>
+          <div className="flex max-h-full max-w-5xl flex-col items-center gap-4">
+            <img src={tour.images[activeGalleryIndex]} alt={`${tour.title} gallery photo ${activeGalleryIndex + 1}`} className="max-h-[78vh] max-w-full rounded-xl object-contain" />
+            <p className="text-sm font-semibold text-white">{activeGalleryIndex + 1} / {tour.images.length}</p>
+          </div>
+          <button type="button" onClick={() => setActiveGalleryIndex((activeGalleryIndex + 1) % tour.images.length)} aria-label="Next photo" className="absolute right-3 rounded-full bg-white/10 p-3 text-white transition hover:bg-white/20 sm:right-8">
+            <ChevronRight size={28} />
+          </button>
+        </div>
+      )}
 
       <BookingReceipt open={receiptOpen} receipt={receiptData} onClose={() => setReceiptOpen(false)} onWhatsApp={handleWhatsAppBooking} onEmail={handleEmailQuote} />
     </div>

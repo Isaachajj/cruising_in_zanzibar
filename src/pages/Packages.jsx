@@ -13,143 +13,87 @@ import heroImages from '../config/heroImages';
 const safariPackages = [
   {
     id: 1,
-    badge: 'Premium',
+    badge: 'DAY TRIP',
     badgeColor: 'bg-[#F5B91B]', // Golden Yellow
     badgeTextColor: 'text-gray-900',
-    duration: '4 Days / 3 Nights',
-    image: 'https://images.unsplash.com/photo-1546182990-dffeafbe841d?q=80&w=900&auto=format&fit=crop',
-    price: '1,450',
-    title: 'Serengeti Classic Migration Safari',
-    description: 'Witness the Great Migration in Serengeti with millions of wildebeest, zebra and luxury tented camps.',
-    tags: ['Great Migration viewing', 'Big Five sightings'],
-    rating: 5.0,
-    reviews: 378
+    duration: 'Day Trip',
+    image: '/Tanzania/Tarangire National Park 1.jpeg',
+    price: '960',
+    title: 'Tarangire National Park Day Trip',
+    description: 'Discover Tarangire National Park on a wildlife safari from Zanzibar. Experience its famous elephant herds, ancient baobab trees, and diverse African wildlife.',
+    tags: ['Tarangire National Park', 'Flight from Zanzibar']
   },
   {
     id: 2,
-    badge: 'Epic',
+    badge: 'DAY TRIP',
     badgeColor: 'bg-green-600',
     badgeTextColor: 'text-white',
-    duration: '9 Days / 8 Nights',
-    image: 'https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=900&auto=format&fit=crop',
-    price: '3,850',
-    title: 'Ultimate Tanzania Grand Safari',
-    description: 'Explore Tarangire, Serengeti, Ngorongoro & Lake Natron on this ultimate 9-day adventure.',
-    tags: ['Five national parks', 'Great Migration (seasonal)'],
-    rating: 5.0,
-    reviews: 198
+    duration: 'Day Trip',
+    image: '/Tanzania/Ngorongoro Crater 1.jpeg',
+    price: '1,000',
+    title: 'Ngorongoro Crater Day Trip',
+    description: 'Explore the spectacular Ngorongoro Crater, one of Africa’s most remarkable wildlife destinations, with opportunities to encounter diverse wildlife.',
+    tags: ['Ngorongoro Crater', 'Departure from Arusha']
   },
   {
     id: 3,
-    badge: 'Iconic',
+    badge: '2 DAYS',
     badgeColor: 'bg-[#04A9E8]', // Ocean Blue
     badgeTextColor: 'text-white',
-    duration: '4 Days / 3 Nights',
-    image: 'https://images.unsplash.com/photo-1534567153574-2b12153a87f0?q=80&w=900&auto=format&fit=crop',
-    price: '1,350',
-    title: 'Serengeti & Ngorongoro Crater Safari',
-    description: 'Two icons in one safari – Serengeti plains and Ngorongoro Crater with the Big Five.',
-    tags: ['Serengeti National Park', 'Ngorongoro Crater descent'],
-    rating: 4.9,
-    reviews: 312
+    duration: '2 Days / 1 Night',
+    image: '/Tanzania/Serval Wildlife & Materuni Waterfalls 1.jpeg',
+    price: '850',
+    title: 'Serval Wildlife & Materuni Waterfalls',
+    description: 'Experience Tanzania’s wildlife and natural beauty with a visit to Serval Wildlife and the beautiful Materuni Waterfalls.',
+    tags: ['Serval Wildlife', 'Materuni Waterfalls']
   },
   {
     id: 4,
-    badge: 'Best Seller',
+    badge: 'FROM ZANZIBAR',
     badgeColor: 'bg-[#F5B91B]',
     badgeTextColor: 'text-gray-900',
-    duration: '6 Days / 5 Nights',
-    image: 'https://images.unsplash.com/photo-1521651201144-634f700b36ef?q=80&w=900&auto=format&fit=crop',
-    price: '2,250',
-    title: 'Classic Tanzania Northern Circuit Safari',
-    description: 'Tarangire, Manyara, Serengeti, and Ngorongoro in one epic 6-day journey.',
-    tags: ['Four iconic parks', 'Big Five & Great Migration'],
-    rating: 4.9,
-    reviews: 267
+    duration: '2 Days / 1 Night',
+    image: '/Tanzania/Tarangire National Park 2.jpeg',
+    price: '1,300',
+    title: 'Tarangire & Ngorongoro Crater Safari',
+    description: 'Discover two iconic Tanzanian wildlife destinations, Tarangire National Park and the spectacular Ngorongoro Crater.',
+    tags: ['Tarangire National Park', 'Ngorongoro Crater']
   },
   {
     id: 5,
-    badge: 'Romantic',
+    badge: 'SHARING & CAMPING',
     badgeColor: 'bg-rose-500',
     badgeTextColor: 'text-white',
-    duration: '3 Days / 2 Nights',
-    image: 'https://images.unsplash.com/photo-1519066629447-267fffa62d4b?q=80&w=900&auto=format&fit=crop',
-    price: '980',
-    title: 'Ngorongoro Highlands & Crater Safari',
-    description: '3-day Ngorongoro adventure with crater game drive, rim walk, and authentic Maasai cultural experience.',
-    tags: ['Ngorongoro Crater descent', 'Crater rim walk'],
-    rating: 4.9,
-    reviews: 234
+    duration: '3 Days / 1 Night',
+    image: '/Tanzania/Ngorongoro Crater 2.webp',
+    price: '1,600',
+    title: 'Ngorongoro Crater & Serengeti Safari',
+    description: 'Experience an exciting combination of Ngorongoro Crater and Serengeti National Park on a shared camping safari from Zanzibar.',
+    tags: ['Ngorongoro Crater', 'Serengeti National Park']
   },
   {
     id: 6,
-    badge: 'Wildlife',
+    badge: 'PRIVATE & LODGE',
     badgeColor: 'bg-teal-500',
     badgeTextColor: 'text-white',
-    duration: '6 Days / 5 Nights',
-    image: 'https://images.unsplash.com/photo-1456926631375-92c8ce872def?q=80&w=900&auto=format&fit=crop',
-    price: '2,650',
-    title: 'Serengeti Deep Wilderness Safari',
-    description: 'Deep Serengeti immersion – 6 days exploring remote areas, walking safaris, and authentic bush camping.',
-    tags: ['Remote Serengeti areas', 'Walking safari'],
-    rating: 5.0,
-    reviews: 156
+    duration: '4 Days / 3 Nights',
+    image: '/Tanzania/Tarangire National Park 1.jpeg',
+    price: '2,500',
+    title: 'Tarangire, Ngorongoro & Serengeti Safari',
+    description: 'Enjoy a private four-day safari exploring Tarangire National Park, Ngorongoro Crater, and Serengeti National Park with lodge accommodation.',
+    tags: ['Three iconic parks', 'Private lodge safari']
   },
   {
     id: 7,
-    badge: 'ELEPHANT COUNTRY',
+    badge: 'PRIVATE & LODGE',
     badgeColor: 'bg-amber-700',
     badgeTextColor: 'text-white',
-    duration: '3 Days / 2 Nights',
-    image: 'https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=900&auto=format&fit=crop',
-    price: '890',
-    title: 'Tarangire Elephants & Baobabs Safari',
-    description: 'Explore Tarangire’s baobab-dotted savannah and follow its large elephant herds on guided game drives.',
-    tags: ['Tarangire National Park', 'Elephants & baobabs'],
-    rating: 4.9,
-    reviews: 143
-  },
-  {
-    id: 8,
-    badge: 'SCENIC ESCAPE',
-    badgeColor: 'bg-sky-700',
-    badgeTextColor: 'text-white',
-    duration: '3 Days / 2 Nights',
-    image: 'https://images.unsplash.com/photo-1534567153574-2b12153a87f0?q=80&w=900&auto=format&fit=crop',
-    price: '920',
-    title: 'Lake Manyara Wildlife Safari',
-    description: 'Discover Lake Manyara’s forest and lakeshore, with chances to spot tree-climbing lions and flamingos.',
-    tags: ['Tree-climbing lions', 'Rift Valley scenery'],
-    rating: 4.8,
-    reviews: 118
-  },
-  {
-    id: 9,
-    badge: 'FROM ZANZIBAR',
-    badgeColor: 'bg-teal-700',
-    badgeTextColor: 'text-white',
-    duration: '2 Days / 1 Night',
-    image: 'https://images.unsplash.com/photo-1456926631375-92c8ce872def?q=80&w=900&auto=format&fit=crop',
-    price: '780',
-    title: 'Mikumi Short Safari from Zanzibar',
-    description: 'Take a quick flight from Zanzibar for game drives across Mikumi’s open plains and wildlife-rich waterholes.',
-    tags: ['Flight from Zanzibar', 'Mikumi game drives'],
-    rating: 4.9,
-    reviews: 96
-  },
-  {
-    id: 10,
-    badge: 'HIKING & NATURE',
-    badgeColor: 'bg-emerald-700',
-    badgeTextColor: 'text-white',
-    duration: '3 Days / 2 Nights',
-    image: 'https://images.unsplash.com/photo-1521651201144-634f700b36ef?q=80&w=900&auto=format&fit=crop',
-    price: '1,050',
-    title: 'Udzungwa Waterfalls & Forest Trek',
-    description: 'Hike through lush mountain forest to scenic waterfalls and look for Udzungwa’s endemic primates.',
-    tags: ['Waterfall hikes', 'Endemic primates'],
-    rating: 4.8,
-    reviews: 74
+    duration: '5 Days / 4 Nights',
+    image: '/Tanzania/Tanzania Northern Circuit Grand Safari 2.jpeg',
+    price: '2,800',
+    title: 'Tanzania Northern Circuit Grand Safari',
+    description: 'Explore four of Tanzania’s famous destinations: Tarangire, Lake Manyara, Ngorongoro Crater, and Serengeti National Park.',
+    tags: ['Four national parks', 'Private lodge safari']
   }
 ];
 
@@ -392,11 +336,7 @@ const SafariCard = ({ pkg }) => {
 
         {/* Footer: Rating & Button */}
         <div className="mt-auto pt-4 border-t border-gray-100 flex items-center justify-between">
-          <div className="flex items-center gap-1 text-sm font-semibold text-gray-700">
-            <Star size={16} className="text-[#F5B91B]" fill="currentColor" />
-            <span>{pkg.rating}</span>
-            <span className="text-gray-400 font-normal text-xs">({pkg.reviews})</span>
-          </div>
+          <div className="text-xs font-semibold text-gray-500">Tanzania Safari</div>
 
           <Link 
             to={`/safari/${pkg.id}`} 
