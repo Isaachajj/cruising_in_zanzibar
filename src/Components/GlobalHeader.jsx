@@ -140,7 +140,7 @@ const GlobalHeader = () => {
         style={isScrolled ? { backgroundColor: 'rgba(255, 255, 255, 0.82)', backdropFilter: 'blur(18px)', WebkitBackdropFilter: 'blur(18px)' } : undefined}
       >
         {/* Kulia kumeongezwa gap kubwa zaidi kuliko kushoto */}
-        <div className="desktop-navbar-container mx-auto flex h-full w-full max-w-[1200px] items-center justify-between gap-2 pl-12 pr-20 sm:pl-20 sm:pr-32 md:pl-32 md:pr-48 lg:pl-44 lg:pr-72 xl:pl-52 xl:pr-80 max-[1600px]:!px-6 min-[1024px]:!px-3">
+        <div data-language={language} className="desktop-navbar-container mx-auto flex h-full w-full max-w-[1200px] items-center justify-between gap-2 pl-12 pr-20 sm:pl-20 sm:pr-32 md:pl-32 md:pr-48 lg:pl-44 lg:pr-72 xl:pl-52 xl:pr-80 max-[1600px]:!px-6 min-[1024px]:!px-3">
 
           {/* LOGO & BRAND TEXT */}
           <Link to="/" onClick={closeMobileMenu} className="flex shrink-0 items-center">
