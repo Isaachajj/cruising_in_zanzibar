@@ -65,7 +65,7 @@ const safariPackages = [
     badgeColor: 'bg-rose-500',
     badgeTextColor: 'text-white',
     duration: '3 Days / 1 Night',
-    image: '/Tanzania/Ngorongoro Crater 2.webp',
+    image: '/Tanzania/Serengeti National Park 2.jpeg',
     price: '1,600',
     title: 'Ngorongoro Crater & Serengeti Safari',
     description: 'Experience an exciting combination of Ngorongoro Crater and Serengeti National Park on a shared camping safari from Zanzibar.',
@@ -77,7 +77,7 @@ const safariPackages = [
     badgeColor: 'bg-teal-500',
     badgeTextColor: 'text-white',
     duration: '4 Days / 3 Nights',
-    image: '/Tanzania/Tarangire National Park 1.jpeg',
+    image: '/Tanzania/Ngorongoro Crater 2.webp',
     price: '2,500',
     title: 'Tarangire, Ngorongoro & Serengeti Safari',
     description: 'Enjoy a private four-day safari exploring Tarangire National Park, Ngorongoro Crater, and Serengeti National Park with lodge accommodation.',
@@ -233,25 +233,26 @@ const Packages = ({ showHero = true, showDestinations = true }) => {
         <div className="relative mx-auto max-w-[1440px] px-6 md:px-12">
           <div className="mb-12 text-center" data-safari-reveal="up">
             <span className="inline-flex items-center gap-2 rounded-full bg-[#087443]/10 px-4 py-2 text-xs font-bold tracking-[3px] text-[#087443]">
-              <Map size={15} /> SAFARI DESTINATIONS
+              SAFARI DESTINATIONS
             </span>
             <h2 className="mt-5 text-3xl font-bold text-[#10243A] md:text-5xl" style={{ fontFamily: "'Playfair Display', serif" }}>
               Where We Take You
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-base text-gray-600 md:text-lg">
-              Explore Tanzania&apos;s most iconic national parks and reserves
+              Explore the destinations and experiences included in our Tanzania safari packages.
             </p>
             <div className="mx-auto mt-6 h-1 w-20 rounded-full bg-[#087443]" />
           </div>
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              { name: 'Serengeti', description: 'Witness the Great Migration & Big Five', icon: '🦁', image: 'https://images.unsplash.com/photo-1546182990-dffeafbe841d?q=80&w=900&auto=format&fit=crop', packageId: 1 },
-              { name: 'Ngorongoro', description: 'World’s largest intact caldera', icon: '🌋', image: 'https://images.unsplash.com/photo-1519066629447-267fffa62d4b?q=80&w=900&auto=format&fit=crop', packageId: 5 },
-              { name: 'Tarangire', description: 'Massive elephant herds & baobabs', icon: '🐘', image: 'https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=900&auto=format&fit=crop', packageId: 7 },
-              { name: 'Lake Manyara', description: 'Tree-climbing lions & flamingos', icon: '🦩', image: 'https://images.unsplash.com/photo-1534567153574-2b12153a87f0?q=80&w=900&auto=format&fit=crop', packageId: 8 },
-              { name: 'Mikumi', description: 'Perfect short safari from Zanzibar', icon: '🦒', image: 'https://images.unsplash.com/photo-1456926631375-92c8ce872def?q=80&w=900&auto=format&fit=crop', packageId: 9 },
-              { name: 'Udzungwa', description: 'Hiking, waterfalls & endemic primates', icon: '🌿', image: 'https://images.unsplash.com/photo-1521651201144-634f700b36ef?q=80&w=900&auto=format&fit=crop', packageId: 10 }
+              { name: 'Tarangire National Park Day Trip', description: 'Elephant herds, baobab trees and a flight from Zanzibar', image: '/Tanzania/Tarangire National Park 3.jpeg', packageId: 1 },
+              { name: 'Ngorongoro Crater Day Trip', description: 'Explore the crater and look for diverse wildlife', image: '/Tanzania/Ngorongoro Crater 3.jpg', packageId: 2 },
+              { name: 'Serval Wildlife & Materuni Waterfalls', description: 'A two-day wildlife and waterfall experience', image: '/Tanzania/Serval Wildlife & Materuni Waterfalls 3.jpeg', packageId: 3 },
+              { name: 'Tarangire & Ngorongoro Crater Safari', description: 'Game drives across two iconic destinations', image: '/Tanzania/Tarangire National Park 2.jpeg', packageId: 4 },
+              { name: 'Ngorongoro Crater & Serengeti Safari', description: 'A shared camping safari across two famous parks', image: '/Tanzania/Serengeti National Park 3.jpg', packageId: 5 },
+              { name: 'Tarangire, Ngorongoro & Serengeti Safari', description: 'Three northern destinations with private lodge stays', image: '/Tanzania/Serengeti National Park 1.jpeg', packageId: 6 },
+              { name: 'Tanzania Northern Circuit Grand Safari', description: 'Tarangire, Lake Manyara, Ngorongoro and Serengeti', image: '/Tanzania/Tanzania Northern Circuit Grand Safari 3.jpeg', packageId: 7 }
             ].map((destination, index) => (
               <Link
                 key={destination.name}
@@ -262,7 +263,6 @@ const Packages = ({ showHero = true, showDestinations = true }) => {
               >
                 <img src={destination.image} alt={`${destination.name} safari`} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#081522]/95 via-[#081522]/35 to-transparent transition-colors group-hover:from-[#081522]/90" />
-                <span className="absolute left-5 top-5 flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-black/25 text-2xl backdrop-blur-sm" aria-hidden="true">{destination.icon}</span>
                 <div className="absolute inset-x-0 bottom-0 p-6 text-white">
                   <h3 className="text-2xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>{destination.name}</h3>
                   <p className="mt-2 text-sm text-white/80">{destination.description}</p>
