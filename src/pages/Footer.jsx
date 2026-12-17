@@ -433,6 +433,18 @@ const Footer = () => {
         </div>
       </div>
 
+      <div className="w-full bg-[#003F56] border-t border-white/10 py-3 text-center text-sm text-white/75">
+        Designed &amp; Developed by{' '}
+        <a
+          href="https://myportfolio-rho-two-96.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-[#F5B91B] hover:text-yellow-300 transition-colors"
+        >
+          i$mart_tech
+        </a>
+      </div>
+
     </footer>
   );
 };
